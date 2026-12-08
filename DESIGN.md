@@ -1,10 +1,14 @@
 # PaperPhonePlus Design System
 
-Version **2.6.8**. Identity badges show success only after mutual password verification. Refreshing, unverified, changed-key and failure states use localized text and verification or retry actions. Group signature badges represent message verification separately from contact identity verification. Preserve Windows desktop panel navigation. The profile footer displays `PaperPhonePlus v2.6.8`; keep it aligned with the package version.
+Version **2.7.0**. Identity badges show success only after mutual password verification. Refreshing, unverified, changed-key and failure states use localized text and verification or retry actions. Group signature badges represent message verification separately from contact identity verification. Preserve Windows desktop panel navigation. The profile footer displays `PaperPhonePlus v2.7.0`; keep it aligned with the package version.
 
 Contact profiles offer add and remove actions and private identity verification. Group member lists show membership and roles. Group signatures use server-published member keys.
 
 Use Lucide for interface controls, emoji categories and message states. The green check mark on a profile represents mutual identity verification. A check mark on a group message represents its verified signature. Pending decryption uses a lock icon and failed verification uses a warning icon alongside status text.
+
+## Discover and federated Timeline
+
+Discover uses the theme foreground for monochrome icons on circular input backgrounds. Timeline source tabs use the server allowlist and are persisted in the offline account cache. Remote posts have read-only details. The composer shows the opt-in public-sharing control when the connected server enables publishing, and uses the post’s existing anonymous setting.
 
 ## Media and account settings
 

@@ -4,6 +4,16 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 2.7.0 — 2026-12-08
+
+- 时间线支持添加管理员允许的跨服来源标签页，浏览公开帖子及只读详情。
+- 连接启用跨服发布的 2.7.0 服务端后，发帖时可选择公开分享，支持署名或匿名。未启用时仍可在本地时间线发帖。
+- 「发现」侧栏的朋友圈和时间线图标使用当前主题的文字颜色，改善浅色和深色模式下的可读性。
+
+- Add administrator-enabled federated sources as Timeline tabs and browse public posts in read-only views.
+- On a 2.7.0 server with federated publishing enabled, choose whether to share a post publicly, with attribution or anonymously. Local posting remains available when federation is disabled.
+- The Moments and Timeline icons in the Discover sidebar now use the active theme’s foreground color for better contrast.
+
 ## 2.6.8 — 2026-11-26
 
 - 将聊天、群消息状态、通话、扫码、设置和发现侧栏的界面图标统一为 Lucide。双方完成身份验证后，个人资料显示绿色对勾。

@@ -409,7 +409,7 @@ function DiscoverInSidebar() {
       <div className="section-title">{t('tab.discover')}</div>
       {items.map((item, i) => (
         <div key={i} className="list-item" onClick={item.action}>
-          <div className="avatar" style={{ background: 'var(--bg-input)', boxShadow: 'none', fontSize: 20 }}>
+          <div className="avatar discover-icon" aria-hidden="true">
             <item.icon size={20} />
           </div>
           <div className="list-content">

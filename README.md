@@ -6,7 +6,7 @@
 
   <p>
     <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square&logo=windows" alt="Platform" />
-    <img src="https://img.shields.io/badge/Version-2.6.8-22c55e?style=flat-square" alt="Version 2.6.8" />
+    <img src="https://img.shields.io/badge/Version-2.7.0-22c55e?style=flat-square" alt="Version 2.7.0" />
     <img src="https://img.shields.io/badge/Electron-36-47848F?style=flat-square&logo=electron" alt="Electron" />
     <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react" alt="React" />
     <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript" alt="TypeScript" />
@@ -25,19 +25,19 @@
 
 完整版本更新记录已迁移至 [changelog.md](changelog.md)。
 
-### 2.6.8
+### 2.7.0
 
-- 将聊天、群消息状态、通话、扫码、设置和发现侧栏的界面图标统一为 Lucide。双方完成身份验证后，个人资料显示绿色对勾。
-- 更新表情选择器的分类图标及贴纸入口，保留 Emoji 输入、最近使用记录和贴纸。
-- 此版本可连接兼容的 2.6.7 服务端，无需新的数据库迁移。
+- 时间线支持添加管理员允许的跨服来源标签页，浏览公开帖子及只读详情。
+- 连接启用跨服发布的 2.7.0 服务端后，发帖时可选择公开分享，支持署名或匿名。未启用时仍可在本地时间线发帖。
+- 「发现」侧栏的朋友圈和时间线图标使用当前主题的文字颜色，改善浅色和深色模式下的可读性。
 
-- Uses Lucide icons for chat controls, group message status, calls, QR scanning, settings and the Discover sidebar. A green check mark appears on the profile after mutual identity verification.
-- Updates emoji category and sticker tab icons while preserving emoji insertion, recent emoji and stickers.
-- Works with a compatible 2.6.7 server without a new database migration.
+- Add administrator-enabled federated sources as Timeline tabs and browse public posts in read-only views.
+- On a 2.7.0 server with federated publishing enabled, choose whether to share a post publicly, with attribution or anonymously. Local posting remains available when federation is disabled.
+- The Moments and Timeline icons in the Discover sidebar now use the active theme’s foreground color for better contrast.
 
-个人信息页面底部显示 `PaperPhonePlus v2.6.8`。Windows x64 提供 NSIS 安装版、便携版及 SHA-256 校验文件。验证命令和 Windows 原生验收项目见 [测试说明](tests/README.md)。
+个人信息页面底部显示 `PaperPhonePlus v2.7.0`。Windows x64 提供 NSIS 安装版、便携版及 SHA-256 校验文件。验证命令和 Windows 原生验收项目见 [测试说明](tests/README.md)。
 
-The Profile footer displays `PaperPhonePlus v2.6.8`. The Windows x64 release includes an NSIS installer, a portable executable and SHA-256 checksums. See the [verification guide](tests/README.md) for automated checks and native Windows acceptance.
+The Profile footer displays `PaperPhonePlus v2.7.0`. The Windows x64 release includes an NSIS installer, a portable executable and SHA-256 checksums. See the [verification guide](tests/README.md) for automated checks and native Windows acceptance.
 
 ---
 

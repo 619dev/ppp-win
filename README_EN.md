@@ -5,7 +5,7 @@
 
   <p>
     <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square&logo=windows" alt="Platform" />
-    <img src="https://img.shields.io/badge/Version-2.6.8-22c55e?style=flat-square" alt="Version 2.6.8" />
+    <img src="https://img.shields.io/badge/Version-2.7.0-22c55e?style=flat-square" alt="Version 2.7.0" />
     <img src="https://img.shields.io/badge/Electron-36-47848F?style=flat-square&logo=electron" alt="Electron" />
     <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react" alt="React" />
     <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript" alt="TypeScript" />
@@ -28,13 +28,13 @@ PaperPhonePlus Desktop is the Windows desktop client of [Paperphone-plus](https:
 
 The complete release history has moved to [changelog.md](changelog.md).
 
-#### 2.6.8 Release Notes
+#### 2.7.0 Release Notes
 
-- Uses Lucide icons for chat controls, group message status, calls, QR scanning, settings and the Discover sidebar. A green check mark appears on the profile after mutual identity verification.
-- Updates emoji category and sticker tab icons while preserving emoji insertion, recent emoji and stickers.
-- Works with a compatible 2.6.7 server without a new database migration.
+- Add administrator-enabled federated sources as Timeline tabs and browse public posts in read-only views.
+- On a 2.7.0 server with federated publishing enabled, choose whether to share a post publicly, with attribution or anonymously. Local posting remains available when federation is disabled.
+- The Moments and Timeline icons in the Discover sidebar now use the active theme’s foreground color for better contrast.
 
-The Profile footer displays `PaperPhonePlus v2.6.8`. The Windows x64 release includes an NSIS installer, a portable executable and SHA-256 checksums. See the [verification guide](tests/README.md) for automated checks and native Windows acceptance.
+The Profile footer displays `PaperPhonePlus v2.7.0`. The Windows x64 release includes an NSIS installer, a portable executable and SHA-256 checksums. See the [verification guide](tests/README.md) for automated checks and native Windows acceptance.
 
 ---
 
@@ -94,12 +94,12 @@ The app does not persist the extra password. While unlocked it exists only in th
 
 ### Download from Releases
 
-Check [Releases](../../releases) for published installers. The 2.6.8 packaging configuration uses the filenames below; availability depends on the actual release assets:
+Check [Releases](../../releases) for published installers. The 2.7.0 packaging configuration uses the filenames below; availability depends on the actual release assets:
 
 | File | Description |
 |------|-------------|
-| `PaperPhonePlus-2.6.8-Windows-Setup.exe` | NSIS installer (Windows x64) |
-| `PaperPhonePlus-2.6.8-Windows-Portable.exe` | Portable executable (Windows x64) |
+| `PaperPhonePlus-2.7.0-Windows-Setup.exe` | NSIS installer (Windows x64) |
+| `PaperPhonePlus-2.7.0-Windows-Portable.exe` | Portable executable (Windows x64) |
 | `SHA256SUMS.txt` | SHA-256 checksums for both executables |
 
 The installer lets users select the destination and preserves local app data by default. The portable build runs without installation. Allow Windows camera and microphone access when joining a meeting for the first time.

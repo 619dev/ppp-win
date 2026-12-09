@@ -6,7 +6,7 @@
 
   <p>
     <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square&logo=windows" alt="Platform" />
-    <img src="https://img.shields.io/badge/Version-2.7.0-22c55e?style=flat-square" alt="Version 2.7.0" />
+    <img src="https://img.shields.io/badge/Version-2.7.3-22c55e?style=flat-square" alt="Version 2.7.3" />
     <img src="https://img.shields.io/badge/Electron-36-47848F?style=flat-square&logo=electron" alt="Electron" />
     <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react" alt="React" />
     <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript" alt="TypeScript" />
@@ -25,19 +25,19 @@
 
 完整版本更新记录已迁移至 [changelog.md](changelog.md)。
 
-### 2.7.0
+### 2.7.3
 
-- 时间线支持添加管理员允许的跨服来源标签页，浏览公开帖子及只读详情。
-- 连接启用跨服发布的 2.7.0 服务端后，发帖时可选择公开分享，支持署名或匿名。未启用时仍可在本地时间线发帖。
-- 「发现」侧栏的朋友圈和时间线图标使用当前主题的文字颜色，改善浅色和深色模式下的可读性。
+- 从通讯录管理跨服好友，发起端到端加密文字私聊，并邀请跨服好友加入现有群聊。发现页支持扫码入群。音视频通话限本服。
+- 新发送的群聊图片、视频、语音和文件在上传前加密，支持单个保存和批量下载。
+- 时间线自动显示管理员启用的跨服来源。跨服功能需要支持相应接口并启用互联的 Paperphone-plus 服务端。
 
-- Add administrator-enabled federated sources as Timeline tabs and browse public posts in read-only views.
-- On a 2.7.0 server with federated publishing enabled, choose whether to share a post publicly, with attribution or anonymously. Local posting remains available when federation is disabled.
-- The Moments and Timeline icons in the Discover sidebar now use the active theme’s foreground color for better contrast.
+- Manage federated contacts in Contacts, start end-to-end encrypted text chats, and invite remote contacts to existing groups. Discover supports joining groups by QR code. Voice and video calls stay on the local server.
+- New group images, videos, voice messages and files are encrypted before upload and support individual saves and batch downloads.
+- Timeline automatically lists administrator-enabled sources. Federation requires compatible Paperphone-plus servers with federation enabled.
 
-个人信息页面底部显示 `PaperPhonePlus v2.7.0`。Windows x64 提供 NSIS 安装版、便携版及 SHA-256 校验文件。验证命令和 Windows 原生验收项目见 [测试说明](tests/README.md)。
+个人信息页面底部显示 `PaperPhonePlus v2.7.3`。Windows x64 提供 NSIS 安装版、便携版及 SHA-256 校验文件。验证命令和 Windows 原生验收项目见 [测试说明](tests/README.md)。
 
-The Profile footer displays `PaperPhonePlus v2.7.0`. The Windows x64 release includes an NSIS installer, a portable executable and SHA-256 checksums. See the [verification guide](tests/README.md) for automated checks and native Windows acceptance.
+The Profile footer displays `PaperPhonePlus v2.7.3`. The Windows x64 release includes an NSIS installer, a portable executable and SHA-256 checksums. See the [verification guide](tests/README.md) for automated checks and native Windows acceptance.
 
 ---
 

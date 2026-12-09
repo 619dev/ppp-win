@@ -1,6 +1,6 @@
 # PaperPhonePlus Design System
 
-Version **2.7.0**. Identity badges show success only after mutual password verification. Refreshing, unverified, changed-key and failure states use localized text and verification or retry actions. Group signature badges represent message verification separately from contact identity verification. Preserve Windows desktop panel navigation. The profile footer displays `PaperPhonePlus v2.7.0`; keep it aligned with the package version.
+Version **2.7.3**. Identity badges show success only after mutual password verification. Refreshing, unverified, changed-key and failure states use localized text and verification or retry actions. Group signature badges represent message verification separately from contact identity verification. Preserve Windows desktop panel navigation. The profile footer displays `PaperPhonePlus v2.7.3`; keep it aligned with the package version.
 
 Contact profiles offer add and remove actions and private identity verification. Group member lists show membership and roles. Group signatures use server-published member keys.
 
@@ -8,7 +8,11 @@ Use Lucide for interface controls, emoji categories and message states. The gree
 
 ## Discover and federated Timeline
 
-Discover uses the theme foreground for monochrome icons on circular input backgrounds. Timeline source tabs use the server allowlist and are persisted in the offline account cache. Remote posts have read-only details. The composer shows the opt-in public-sharing control when the connected server enables publishing, and uses the post’s existing anonymous setting.
+Discover uses the theme foreground for monochrome icons on circular input backgrounds. Timeline automatically derives source tabs from the server allowlist. Remote posts have read-only details. The composer shows the opt-in public-sharing control when the connected server enables publishing, and uses the post’s existing anonymous setting.
+
+Federated contacts and text chats open in the main pane. Contacts shows incoming requests and invitations. Discover provides QR admission. Federated conversations show the remote address and safety number. Calls stay on the local server.
+
+Group attachments are encrypted before upload. The message carries the attachment metadata within the encrypted group envelope. Playback and saving decrypt the file locally.
 
 ## Media and account settings
 

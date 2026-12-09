@@ -5,7 +5,7 @@
 
   <p>
     <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square&logo=windows" alt="Platform" />
-    <img src="https://img.shields.io/badge/Version-2.7.0-22c55e?style=flat-square" alt="Version 2.7.0" />
+    <img src="https://img.shields.io/badge/Version-2.7.3-22c55e?style=flat-square" alt="Version 2.7.3" />
     <img src="https://img.shields.io/badge/Electron-36-47848F?style=flat-square&logo=electron" alt="Electron" />
     <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react" alt="React" />
     <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript" alt="TypeScript" />
@@ -28,13 +28,13 @@ PaperPhonePlus Desktop 是 [Paperphone-plus](https://github.com/619dev/Paperphon
 
 完整版本更新记录已迁移至 [changelog.md](changelog.md)。
 
-#### 2.7.0 更新说明
+#### 2.7.3 更新说明
 
-- 时间线支持添加管理员允许的跨服来源标签页，浏览公开帖子及只读详情。
-- 连接启用跨服发布的 2.7.0 服务端后，发帖时可选择公开分享，支持署名或匿名。未启用时仍可在本地时间线发帖。
-- 「发现」侧栏的朋友圈和时间线图标使用当前主题的文字颜色，改善浅色和深色模式下的可读性。
+- 从通讯录管理跨服好友，发起端到端加密文字私聊，并邀请跨服好友加入现有群聊。发现页支持扫码入群。音视频通话限本服。
+- 新发送的群聊图片、视频、语音和文件在上传前加密，支持单个保存和批量下载。
+- 时间线自动显示管理员启用的跨服来源。跨服功能需要支持相应接口并启用互联的 Paperphone-plus 服务端。
 
-个人信息页面底部显示 `PaperPhonePlus v2.7.0`。Windows x64 提供 NSIS 安装版、便携版及 SHA-256 校验文件。验证命令和 Windows 原生验收项目见 [测试说明](tests/README.md)。
+个人信息页面底部显示 `PaperPhonePlus v2.7.3`。Windows x64 提供 NSIS 安装版、便携版及 SHA-256 校验文件。验证命令和 Windows 原生验收项目见 [测试说明](tests/README.md)。
 
 ---
 
@@ -72,7 +72,7 @@ PaperPhonePlus Desktop 是 [Paperphone-plus](https://github.com/619dev/Paperphon
 - **前向保密（Forward Secrecy）**：基于 Double Ratchet 算法，每条消息使用不同密钥
 - **消息签名与身份验证**：X25519 密钥协商配合 Ed25519 签名；双向密码验证后显示身份可信标记，密钥变更时提示重新验证
 - **群聊安全**：使用服务端公布的成员公钥验证签名，按成员变更轮换 Sender Key 并恢复仍可解密的历史
-- **协议范围**：当前签名路径未实现真实 ML-KEM 注册，不宣称后量子保护；上传的附件字节不会因消息签名而加密
+- **协议范围**：当前签名路径未实现真实 ML-KEM 注册，不宣称后量子保护；新版群聊附件在客户端加密后上传
 - **加密库**：libsodium (X25519, XSalsa20-Poly1305, Ed25519)
 
 ### 🌐 网络代理
@@ -94,12 +94,12 @@ PaperPhonePlus Desktop 是 [Paperphone-plus](https://github.com/619dev/Paperphon
 
 ### 从 Release 下载
 
-已发布的安装包请查看 [Releases](../../releases)。2.7.0 构建配置生成以下文件名，实际可用版本以 Release 附件为准：
+已发布的安装包请查看 [Releases](../../releases)。2.7.3 构建配置生成以下文件名，实际可用版本以 Release 附件为准：
 
 | 文件 | 说明 |
 |------|------|
-| `PaperPhonePlus-2.7.0-Windows-Setup.exe` | NSIS 安装包（Windows x64） |
-| `PaperPhonePlus-2.7.0-Windows-Portable.exe` | 免安装便携版（Windows x64） |
+| `PaperPhonePlus-2.7.3-Windows-Setup.exe` | NSIS 安装包（Windows x64） |
+| `PaperPhonePlus-2.7.3-Windows-Portable.exe` | 免安装便携版（Windows x64） |
 | `SHA256SUMS.txt` | 两个 EXE 的 SHA-256 校验值 |
 
 安装版允许选择安装目录，并默认保留本地应用数据；便携版无需安装即可运行。首次加入会议时，请允许 Windows 使用摄像头和麦克风。

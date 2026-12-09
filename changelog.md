@@ -4,6 +4,16 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 2.7.3 — 2026-12-09
+
+- 从通讯录管理跨服好友，发起端到端加密文字私聊，并邀请跨服好友加入现有群聊。发现页支持扫码入群。音视频通话限本服。
+- 新发送的群聊图片、视频、语音和文件在上传前加密，支持单个保存和批量下载。
+- 时间线自动显示管理员启用的跨服来源。跨服功能需要支持相应接口并启用互联的 Paperphone-plus 服务端。
+
+- Manage federated contacts in Contacts, start end-to-end encrypted text chats, and invite remote contacts to existing groups. Discover supports joining groups by QR code. Voice and video calls stay on the local server.
+- New group images, videos, voice messages and files are encrypted before upload and support individual saves and batch downloads.
+- Timeline automatically lists administrator-enabled sources. Federation requires compatible Paperphone-plus servers with federation enabled.
+
 ## 2.7.0 — 2026-12-08
 
 - 时间线支持添加管理员允许的跨服来源标签页，浏览公开帖子及只读详情。

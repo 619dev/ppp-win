@@ -1,4 +1,4 @@
-# Windows 2.7.0 verification
+# Windows 2.7.3 verification
 
 ```sh
 npx tsc --noEmit
@@ -9,15 +9,15 @@ npm run test:i18n
 npm run build:win
 ```
 
-The suites use real cryptography with mocked transport and secret storage. They cover signed message tampering, mutual verification, identity replacement, group epochs and membership, offline catch-up, cache-before-cursor ordering, attachment authorization and localization for 92 security, 15 account deletion and 11 password recovery keys in eight languages. They do not exercise the native Electron secure-storage bridge or replace two-client acceptance.
+The suites use real cryptography with mocked transport and secret storage. They cover signed message tampering, mutual verification, identity replacement, group epochs and membership, offline catch-up, cache-before-cursor ordering, attachment authorization and eight-language localization for security, account deletion, password recovery and federation. They do not exercise the native Electron secure-storage bridge or replace two-client acceptance.
 
 Use a server with the friendship fixes and compatible clients. Verify add/remove actions on contact profiles, contact refresh after reconnect, and group messaging between members who have yet to verify each other privately. Verify both directions of the password handshake, profile focus refresh, changed-key rejection, group leave/kick and offline recovery manually. Trust records use the existing Windows secure-storage bridge. A green identity badge requires the mutual password handshake. Cached signature flags are never trusted. Legacy unsigned private history is refused after pinning. Group signatures use server-published member keys.
 
-The signed path uses X25519 and Ed25519. Real ML-KEM registration is not implemented. Signatures do not encrypt uploaded attachment bytes; previously lost group keys cannot be recovered by upgrading.
+The signed path uses X25519 and Ed25519. Real ML-KEM registration is not implemented. The group attachment suite covers encryption before upload, constrained HTTPS downloads, size limits and tamper rejection. Key recovery depends on retained group key distributions.
 
-## Windows 2.7.0 acceptance
+## Windows 2.7.3 acceptance
 
-- Install or run the portable executable and confirm `PaperPhonePlus v2.7.0` at the bottom of Profile. Verify the executables against `SHA256SUMS.txt`.
+- Install or run the portable executable and confirm `PaperPhonePlus v2.7.3` at the bottom of Profile. Verify the executables against `SHA256SUMS.txt`.
 - Verify the green profile check after mutual verification, the group message signature check, the lock for pending decryption and the warning for failed verification.
 - Check emoji categories, insertion, recents and stickers. Exercise call controls, QR scanning, language settings, proxy add/delete and the Discover sidebar.
 - With a compatible 2.6.7 server, open avatars, Moments, Timeline media and chat attachments. Reopen the app offline and verify cached items. Switch accounts and verify cache isolation. Clear the offline cache from Profile and check that the media is fetched again on reconnect.
@@ -28,5 +28,11 @@ The signed path uses X25519 and Ed25519. Real ML-KEM registration is not impleme
 ## Federated Timeline acceptance
 
 - Verify the contrast of the Moments and Timeline icons in the Discover sidebar in both themes, at rest and on hover.
-- Use two compatible 2.7.0 test servers over public HTTPS. Enable publishing on the source and allow the source on the reader. Check that local posts stay local, publicly shared named posts show attribution, and publicly shared anonymous posts hide the author.
-- Add and remove the source tab, switch feeds, load older remote posts, and confirm remote details are read-only. Verify that the composer hides public sharing when it is disabled or the server lacks federation support.
+- Use two compatible federation-enabled test servers over public HTTPS. Enable publishing on the source and allow the source on the reader. Check that local posts stay local, publicly shared named posts show attribution, and publicly shared anonymous posts hide the author.
+- Confirm enabled sources appear automatically and disabled sources disappear after reopening Timeline. Switch feeds, load older remote posts, and confirm remote details are read-only. Verify that the composer hides public sharing when it is disabled or the server lacks federation support.
+
+## Federated contacts and group attachments
+
+- On two compatible HTTPS test servers, send and accept a remote contact request, compare safety numbers, exchange encrypted text, and remove the relationship.
+- Invite a remote contact to an existing group and accept under Contacts → Requests. Join via Discover → Scan. Verify membership, text history and removal on both servers. Check that call controls are available for local groups.
+- Send an encrypted group image, video, voice clip and file. Verify playback, individual saves, batch downloads, exact byte recovery and the unavailable state when the required key is missing.

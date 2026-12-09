@@ -5,11 +5,11 @@ import { post } from '../api/http'
 import { QRScanner } from '../components/QRCode'
 import { Camera, Newspaper, ScanLine, ChevronRight } from 'lucide-react'
 
-export default function Discover() {
+export default function Discover({ startScanning = false }: { startScanning?: boolean }) {
   const { t } = useI18n()
   const setMainView = useStore(s => s.setMainView)
   const setActiveChat = useStore(s => s.setActiveChat)
-  const [scanning, setScanning] = useState(false)
+  const [scanning, setScanning] = useState(startScanning)
   const [scanResult, setScanResult] = useState('')
 
   const items = [
@@ -30,8 +30,19 @@ export default function Discover() {
         } catch {}
         setMainView('userProfile', userId)
       }
-    } else if (data.startsWith('paperphone://invite/')) {
-      const inviteId = data.replace('paperphone://invite/', '')
+    } else if (data.startsWith('paperphoneplus://federated-invite/')) {
+      const [host, owner, group, code, extra] = data.slice('paperphoneplus://federated-invite/'.length).split('/')
+      try {
+        if (!host || !owner || !group || !code || extra !== undefined) throw new Error('Invalid invite')
+        if (!confirm(t('group.federated_qr_confirm', { host }))) return
+        const res = await post('/api/federated-group-invites/qr', { host, owner, group, code })
+        if (res.group_id) setActiveChat(res.group_id, true)
+        else setScanResult(t('group.federated_qr_queued'))
+      } catch {
+        setScanResult(t('group.federated_qr_failed'))
+      }
+    } else if (/^paperphone(?:plus)?:\/\/invite\//.test(data)) {
+      const inviteId = data.replace(/^paperphone(?:plus)?:\/\/invite\//, '')
       if (inviteId) {
         try {
           const res = await post(`/api/groups/join/${inviteId}`)

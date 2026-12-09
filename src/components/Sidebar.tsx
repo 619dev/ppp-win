@@ -3,7 +3,7 @@ import { useEffect, useState, useCallback, useRef } from 'react'
 import { get, post } from '../api/http'
 import { useStore, Friend, Group, SidebarView } from '../store'
 import { useI18n } from '../hooks/useI18n'
-import { MessageCircle, Users, Compass, User, Search, UserPlus, X, Camera, Globe } from 'lucide-react'
+import { MessageCircle, Users, Compass, User, Search, UserPlus, X, Camera, Newspaper, ScanLine } from 'lucide-react'
 
 /* ── Chat List (embedded in sidebar) ─────────────────────────── */
 function ChatList() {
@@ -307,6 +307,10 @@ function ContactsInSidebar() {
           {showAdd ? <X size={17} /> : <UserPlus size={17} />}
         </button>
       </div>
+      <button type="button" className="btn btn-sm" style={{ margin: '4px 12px' }}
+        onClick={() => useStore.getState().setMainView('contacts')}>
+        {t('contacts.remote_contacts')}
+      </button>
       {showAdd && (
         <div className="sidebar-add-friend">
           <div className="sidebar-add-search">
@@ -401,7 +405,8 @@ function DiscoverInSidebar() {
 
   const items = [
     { icon: Camera, label: t('discover.moments') || 'Moments', action: () => setMainView('moments') },
-    { icon: Globe, label: t('discover.timeline') || 'Timeline', action: () => setMainView('timeline') },
+    { icon: Newspaper, label: t('discover.timeline') || 'Timeline', action: () => setMainView('timeline') },
+    { icon: ScanLine, label: t('discover.scan'), action: () => setMainView('discoverScan') },
   ]
 
   return (

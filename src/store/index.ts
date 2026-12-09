@@ -175,6 +175,8 @@ export interface Group {
   muted?: boolean
   encrypted?: boolean
   members?: GroupMember[]
+  host_domain?: string
+  self_id?: string
 }
 
 export interface GroupMember {
@@ -231,12 +233,12 @@ interface AppStore {
   activeChatIsGroup: boolean
   sidebarView: SidebarView
   sidebarWidth: number
-  mainView: 'chat' | 'profile' | 'userProfile' | 'groupInfo' | 'moments' | 'timeline' | 'privacy' | 'terms' | null
+  mainView: 'chat' | 'profile' | 'userProfile' | 'groupInfo' | 'moments' | 'timeline' | 'privacy' | 'terms' | 'contacts' | 'federatedChat' | 'discoverScan' | null
   mainViewId: string | null
   setActiveChat: (id: string | null, isGroup?: boolean) => void
   setSidebarView: (view: SidebarView) => void
   setSidebarWidth: (w: number) => void
-  setMainView: (view: 'chat' | 'profile' | 'userProfile' | 'groupInfo' | 'moments' | 'timeline' | 'privacy' | 'terms' | null, id?: string | null) => void
+  setMainView: (view: 'chat' | 'profile' | 'userProfile' | 'groupInfo' | 'moments' | 'timeline' | 'privacy' | 'terms' | 'contacts' | 'federatedChat' | 'discoverScan' | null, id?: string | null) => void
 
   // Friends
   friends: Friend[]

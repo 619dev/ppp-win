@@ -4,6 +4,9 @@ import { useSocket } from '../hooks/useSocket'
 import { useAutoDeleteCleanup } from '../hooks/useAutoDeleteCleanup'
 import Sidebar from './Sidebar'
 import Chat from '../pages/Chat'
+import Contacts from '../pages/Contacts'
+import Discover from '../pages/Discover'
+import FederatedChat from '../pages/FederatedChat'
 import Profile from '../pages/Profile'
 import UserProfile from '../pages/UserProfile'
 import GroupInfo from '../pages/GroupInfo'
@@ -30,6 +33,17 @@ function MainPanel() {
   // Chat view
   if (mainView === 'chat' && activeChatId) {
     return <Chat key={activeChatId} chatId={activeChatId} isGroup={activeChatIsGroup} />
+  }
+
+  if (mainView === 'contacts') return <Contacts />
+
+  if (mainView === 'discoverScan') return <Discover startScanning />
+
+  if (mainView === 'federatedChat' && mainViewId) {
+    const [domain, requestId] = mainViewId.split('/')
+    if (domain && requestId) {
+      return <FederatedChat domain={decodeURIComponent(domain)} requestId={decodeURIComponent(requestId)} />
+    }
   }
 
   // Profile view

@@ -5,7 +5,7 @@
 
   <p>
     <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square&logo=windows" alt="Platform" />
-    <img src="https://img.shields.io/badge/Version-2.7.0-22c55e?style=flat-square" alt="Version 2.7.0" />
+    <img src="https://img.shields.io/badge/Version-2.7.3-22c55e?style=flat-square" alt="Version 2.7.3" />
     <img src="https://img.shields.io/badge/Electron-36-47848F?style=flat-square&logo=electron" alt="Electron" />
     <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react" alt="React" />
     <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript" alt="TypeScript" />
@@ -28,13 +28,13 @@ PaperPhonePlus Desktop is the Windows desktop client of [Paperphone-plus](https:
 
 The complete release history has moved to [changelog.md](changelog.md).
 
-#### 2.7.0 Release Notes
+#### 2.7.3 Release Notes
 
-- Add administrator-enabled federated sources as Timeline tabs and browse public posts in read-only views.
-- On a 2.7.0 server with federated publishing enabled, choose whether to share a post publicly, with attribution or anonymously. Local posting remains available when federation is disabled.
-- The Moments and Timeline icons in the Discover sidebar now use the active theme’s foreground color for better contrast.
+- Manage federated contacts in Contacts, start end-to-end encrypted text chats, and invite remote contacts to existing groups. Discover supports joining groups by QR code. Voice and video calls stay on the local server.
+- New group images, videos, voice messages and files are encrypted before upload and support individual saves and batch downloads.
+- Timeline automatically lists administrator-enabled sources. Federation requires compatible Paperphone-plus servers with federation enabled.
 
-The Profile footer displays `PaperPhonePlus v2.7.0`. The Windows x64 release includes an NSIS installer, a portable executable and SHA-256 checksums. See the [verification guide](tests/README.md) for automated checks and native Windows acceptance.
+The Profile footer displays `PaperPhonePlus v2.7.3`. The Windows x64 release includes an NSIS installer, a portable executable and SHA-256 checksums. See the [verification guide](tests/README.md) for automated checks and native Windows acceptance.
 
 ---
 
@@ -72,7 +72,7 @@ The app does not persist the extra password. While unlocked it exists only in th
 - **Forward Secrecy**: Based on the Double Ratchet algorithm, each message uses a unique key
 - **Signatures and identity verification**: X25519 key agreement with Ed25519 signatures; mutual password verification establishes trust, and key changes require verification again
 - **Group security**: Signature verification using server-published member keys, Sender Key rotation on membership changes, and recovery of decryptable history
-- **Protocol scope**: Real ML-KEM registration is not implemented in the signed path; no post-quantum protection is claimed. Message signatures do not encrypt uploaded attachment bytes
+- **Protocol scope**: Real ML-KEM registration is not implemented in the signed path; no post-quantum protection is claimed. New group attachments are encrypted on the client before upload
 - **Crypto Library**: libsodium (X25519, XSalsa20-Poly1305, Ed25519)
 
 ### 🌐 Network Proxy
@@ -94,17 +94,17 @@ The app does not persist the extra password. While unlocked it exists only in th
 
 ### Download from Releases
 
-Check [Releases](../../releases) for published installers. The 2.7.0 packaging configuration uses the filenames below; availability depends on the actual release assets:
+Check [Releases](../../releases) for published installers. The 2.7.3 packaging configuration uses the filenames below; availability depends on the actual release assets:
 
 | File | Description |
 |------|-------------|
-| `PaperPhonePlus-2.7.0-Windows-Setup.exe` | NSIS installer (Windows x64) |
-| `PaperPhonePlus-2.7.0-Windows-Portable.exe` | Portable executable (Windows x64) |
+| `PaperPhonePlus-2.7.3-Windows-Setup.exe` | NSIS installer (Windows x64) |
+| `PaperPhonePlus-2.7.3-Windows-Portable.exe` | Portable executable (Windows x64) |
 | `SHA256SUMS.txt` | SHA-256 checksums for both executables |
 
 The installer lets users select the destination and preserves local app data by default. The portable build runs without installation. Allow Windows camera and microphone access when joining a meeting for the first time.
 
-To batch-download attachments, open a chat, select the download button in its header, choose up to 20 downloadable messages, and confirm. Requests include the current authentication token; duplicate filenames receive a numeric suffix, and partial failures report the number of files that could not be downloaded.
+To batch-download attachments, open a chat, select the download button in its header, choose up to 20 downloadable messages, and confirm. The client decrypts encrypted group attachments locally. Duplicate filenames receive a numeric suffix, and partial failures report the number of files that could not be downloaded.
 
 ### Build from Source
 

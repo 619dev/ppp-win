@@ -1,10 +1,12 @@
 # PaperPhonePlus Design System
 
-Version **2.7.3**. Identity badges show success only after mutual password verification. Refreshing, unverified, changed-key and failure states use localized text and verification or retry actions. Group signature badges represent message verification separately from contact identity verification. Preserve Windows desktop panel navigation. The profile footer displays `PaperPhonePlus v2.7.3`; keep it aligned with the package version.
+Version **2.7.6**. Identity badges show success only after mutual password verification. Refreshing, unverified, changed-key and failure states use localized text and verification or retry actions. Group signature badges represent message verification separately from contact identity verification. Preserve Windows desktop panel navigation. The profile footer displays `PaperPhonePlus v2.7.6`; keep it aligned with the package version.
 
 Contact profiles offer add and remove actions and private identity verification. Group member lists show membership and roles. Group signatures use server-published member keys.
 
 Use Lucide for interface controls, emoji categories and message states. The green check mark on a profile represents mutual identity verification. A check mark on a group message represents its verified signature. Pending decryption uses a lock icon and failed verification uses a warning icon alongside status text.
+
+One-to-one calls and group meetings use LiveKit Client 2.26.3. Use Node.js 22.22 or later to install the locked build dependencies.
 
 ## Discover and federated Timeline
 

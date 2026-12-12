@@ -5,7 +5,7 @@
 
   <p>
     <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square&logo=windows" alt="Platform" />
-    <img src="https://img.shields.io/badge/Version-2.7.3-22c55e?style=flat-square" alt="Version 2.7.3" />
+    <img src="https://img.shields.io/badge/Version-2.7.6-22c55e?style=flat-square" alt="Version 2.7.6" />
     <img src="https://img.shields.io/badge/Electron-36-47848F?style=flat-square&logo=electron" alt="Electron" />
     <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react" alt="React" />
     <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript" alt="TypeScript" />
@@ -28,13 +28,11 @@ PaperPhonePlus Desktop 是 [Paperphone-plus](https://github.com/619dev/Paperphon
 
 完整版本更新记录已迁移至 [changelog.md](changelog.md)。
 
-#### 2.7.3 更新说明
+#### 2.7.6 更新说明
 
-- 从通讯录管理跨服好友，发起端到端加密文字私聊，并邀请跨服好友加入现有群聊。发现页支持扫码入群。音视频通话限本服。
-- 新发送的群聊图片、视频、语音和文件在上传前加密，支持单个保存和批量下载。
-- 时间线自动显示管理员启用的跨服来源。跨服功能需要支持相应接口并启用互联的 Paperphone-plus 服务端。
+- 同步 Mac 上游的 LiveKit Client 2.26.3，用于 Windows 的一对一和群组音视频通话。
 
-个人信息页面底部显示 `PaperPhonePlus v2.7.3`。Windows x64 提供 NSIS 安装版、便携版及 SHA-256 校验文件。验证命令和 Windows 原生验收项目见 [测试说明](tests/README.md)。
+个人信息页面底部显示 `PaperPhonePlus v2.7.6`。Windows x64 提供 NSIS 安装版、便携版及 SHA-256 校验文件。验证命令和 Windows 原生验收项目见 [测试说明](tests/README.md)。
 
 ---
 
@@ -94,12 +92,12 @@ PaperPhonePlus Desktop 是 [Paperphone-plus](https://github.com/619dev/Paperphon
 
 ### 从 Release 下载
 
-已发布的安装包请查看 [Releases](../../releases)。2.7.3 构建配置生成以下文件名，实际可用版本以 Release 附件为准：
+已发布的安装包请查看 [Releases](../../releases)。2.7.6 构建配置生成以下文件名，实际可用版本以 Release 附件为准：
 
 | 文件 | 说明 |
 |------|------|
-| `PaperPhonePlus-2.7.3-Windows-Setup.exe` | NSIS 安装包（Windows x64） |
-| `PaperPhonePlus-2.7.3-Windows-Portable.exe` | 免安装便携版（Windows x64） |
+| `PaperPhonePlus-2.7.6-Windows-Setup.exe` | NSIS 安装包（Windows x64） |
+| `PaperPhonePlus-2.7.6-Windows-Portable.exe` | 免安装便携版（Windows x64） |
 | `SHA256SUMS.txt` | 两个 EXE 的 SHA-256 校验值 |
 
 安装版允许选择安装目录，并默认保留本地应用数据；便携版无需安装即可运行。首次加入会议时，请允许 Windows 使用摄像头和麦克风。
@@ -110,7 +108,7 @@ PaperPhonePlus Desktop 是 [Paperphone-plus](https://github.com/619dev/Paperphon
 
 #### 环境要求
 
-- Node.js >= 18
+- Node.js >= 22.22
 - npm >= 9
 - Windows 系统（推荐）或 macOS / Linux（交叉编译）
 
@@ -198,7 +196,7 @@ npm run build:win
 | 前端框架 | React 19 + TypeScript 5.7 |
 | 构建工具 | Vite 6 |
 | 状态管理 | Zustand 5 |
-| 视频会议 | LiveKit Client 2.20（SFU） |
+| 视频会议 | LiveKit Client 2.26.3（SFU） |
 | 加密 | libsodium-wrappers-sumo（X25519、Ed25519）；保留 crystals-kyber-js 兼容代码 |
 | 打包 | electron-builder (NSIS + Portable) |
 | 持久化 | electron-store |

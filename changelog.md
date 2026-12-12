@@ -4,6 +4,12 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 2.7.6 — 2026-12-12
+
+- 同步 Mac 上游的 LiveKit Client 2.26.3，用于 Windows 的一对一和群组音视频通话。
+
+- Syncs LiveKit Client 2.26.3 from the Mac upstream for one-to-one and group voice and video calls on Windows.
+
 ## 2.7.3 — 2026-12-09
 
 - 从通讯录管理跨服好友，发起端到端加密文字私聊，并邀请跨服好友加入现有群聊。发现页支持扫码入群。音视频通话限本服。

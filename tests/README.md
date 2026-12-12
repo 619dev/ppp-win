@@ -1,4 +1,6 @@
-# Windows 2.7.3 verification
+# Windows 2.7.6 verification
+
+Use Node.js 22.22 or later to install the locked dependencies with `npm ci`.
 
 ```sh
 npx tsc --noEmit
@@ -15,9 +17,9 @@ Use a server with the friendship fixes and compatible clients. Verify add/remove
 
 The signed path uses X25519 and Ed25519. Real ML-KEM registration is not implemented. The group attachment suite covers encryption before upload, constrained HTTPS downloads, size limits and tamper rejection. Key recovery depends on retained group key distributions.
 
-## Windows 2.7.3 acceptance
+## Windows 2.7.6 acceptance
 
-- Install or run the portable executable and confirm `PaperPhonePlus v2.7.3` at the bottom of Profile. Verify the executables against `SHA256SUMS.txt`.
+- Install or run the portable executable and confirm `PaperPhonePlus v2.7.6` at the bottom of Profile. Verify the executables against `SHA256SUMS.txt`.
 - Verify the green profile check after mutual verification, the group message signature check, the lock for pending decryption and the warning for failed verification.
 - Check emoji categories, insertion, recents and stickers. Exercise call controls, QR scanning, language settings, proxy add/delete and the Discover sidebar.
 - With a compatible 2.6.7 server, open avatars, Moments, Timeline media and chat attachments. Reopen the app offline and verify cached items. Switch accounts and verify cache isolation. Clear the offline cache from Profile and check that the media is fetched again on reconnect.
@@ -36,3 +38,8 @@ The signed path uses X25519 and Ed25519. Real ML-KEM registration is not impleme
 - On two compatible HTTPS test servers, send and accept a remote contact request, compare safety numbers, exchange encrypted text, and remove the relationship.
 - Invite a remote contact to an existing group and accept under Contacts → Requests. Join via Discover → Scan. Verify membership, text history and removal on both servers. Check that call controls are available for local groups.
 - Send an encrypted group image, video, voice clip and file. Verify playback, individual saves, batch downloads, exact byte recovery and the unavailable state when the required key is missing.
+
+## LiveKit 2.26.3 acceptance
+
+- On a compatible server, use two clients to place and receive one-to-one voice and video calls.
+- Join a group voice and video meeting. Verify camera and microphone access, device switching, mute and unmute, disconnect, and reconnect.

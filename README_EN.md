@@ -5,7 +5,7 @@
 
   <p>
     <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square&logo=windows" alt="Platform" />
-    <img src="https://img.shields.io/badge/Version-2.7.3-22c55e?style=flat-square" alt="Version 2.7.3" />
+    <img src="https://img.shields.io/badge/Version-2.7.6-22c55e?style=flat-square" alt="Version 2.7.6" />
     <img src="https://img.shields.io/badge/Electron-36-47848F?style=flat-square&logo=electron" alt="Electron" />
     <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react" alt="React" />
     <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript" alt="TypeScript" />
@@ -28,13 +28,11 @@ PaperPhonePlus Desktop is the Windows desktop client of [Paperphone-plus](https:
 
 The complete release history has moved to [changelog.md](changelog.md).
 
-#### 2.7.3 Release Notes
+#### 2.7.6 Release Notes
 
-- Manage federated contacts in Contacts, start end-to-end encrypted text chats, and invite remote contacts to existing groups. Discover supports joining groups by QR code. Voice and video calls stay on the local server.
-- New group images, videos, voice messages and files are encrypted before upload and support individual saves and batch downloads.
-- Timeline automatically lists administrator-enabled sources. Federation requires compatible Paperphone-plus servers with federation enabled.
+- Syncs LiveKit Client 2.26.3 from the Mac upstream for one-to-one and group voice and video calls on Windows.
 
-The Profile footer displays `PaperPhonePlus v2.7.3`. The Windows x64 release includes an NSIS installer, a portable executable and SHA-256 checksums. See the [verification guide](tests/README.md) for automated checks and native Windows acceptance.
+The Profile footer displays `PaperPhonePlus v2.7.6`. The Windows x64 release includes an NSIS installer, a portable executable and SHA-256 checksums. See the [verification guide](tests/README.md) for automated checks and native Windows acceptance.
 
 ---
 
@@ -94,12 +92,12 @@ The app does not persist the extra password. While unlocked it exists only in th
 
 ### Download from Releases
 
-Check [Releases](../../releases) for published installers. The 2.7.3 packaging configuration uses the filenames below; availability depends on the actual release assets:
+Check [Releases](../../releases) for published installers. The 2.7.6 packaging configuration uses the filenames below; availability depends on the actual release assets:
 
 | File | Description |
 |------|-------------|
-| `PaperPhonePlus-2.7.3-Windows-Setup.exe` | NSIS installer (Windows x64) |
-| `PaperPhonePlus-2.7.3-Windows-Portable.exe` | Portable executable (Windows x64) |
+| `PaperPhonePlus-2.7.6-Windows-Setup.exe` | NSIS installer (Windows x64) |
+| `PaperPhonePlus-2.7.6-Windows-Portable.exe` | Portable executable (Windows x64) |
 | `SHA256SUMS.txt` | SHA-256 checksums for both executables |
 
 The installer lets users select the destination and preserves local app data by default. The portable build runs without installation. Allow Windows camera and microphone access when joining a meeting for the first time.
@@ -110,7 +108,7 @@ To batch-download attachments, open a chat, select the download button in its he
 
 #### Prerequisites
 
-- Node.js >= 18
+- Node.js >= 22.22
 - npm >= 9
 - Windows system (recommended) or macOS / Linux (cross-compilation)
 
@@ -198,7 +196,7 @@ The proxy is implemented via Electron's `session.setProxy()` API, transparently 
 | Frontend | React 19 + TypeScript 5.7 |
 | Build Tool | Vite 6 |
 | State Management | Zustand 5 |
-| Video Meetings | LiveKit Client 2.20 (SFU) |
+| Video Meetings | LiveKit Client 2.26.3 (SFU) |
 | Encryption | libsodium-wrappers-sumo (X25519, Ed25519); retained crystals-kyber-js compatibility code |
 | Packaging | electron-builder (NSIS + Portable) |
 | Persistence | electron-store |

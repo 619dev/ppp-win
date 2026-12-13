@@ -5,7 +5,7 @@
 
   <p>
     <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square&logo=windows" alt="Platform" />
-    <img src="https://img.shields.io/badge/Version-2.7.6-22c55e?style=flat-square" alt="Version 2.7.6" />
+    <img src="https://img.shields.io/badge/Version-2.7.7-22c55e?style=flat-square" alt="Version 2.7.7" />
     <img src="https://img.shields.io/badge/Electron-36-47848F?style=flat-square&logo=electron" alt="Electron" />
     <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react" alt="React" />
     <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript" alt="TypeScript" />
@@ -28,11 +28,13 @@ PaperPhonePlus Desktop 是 [Paperphone-plus](https://github.com/619dev/Paperphon
 
 完整版本更新记录已迁移至 [changelog.md](changelog.md)。
 
-#### 2.7.6 更新说明
+#### 2.7.7 更新说明
 
-- 同步 Mac 上游的 LiveKit Client 2.26.3，用于 Windows 的一对一和群组音视频通话。
+- 从时间线贴文详情返回时恢复阅读位置。列表和详情快照在五分钟内复用，列表支持手动刷新。
+- 时间线封面按需加载，无人使用时取消下载。重连后优先复用本地媒体，Cache Storage 不可用时使用 IndexedDB。
+- 在「个人信息 → 消息隐私」手动解锁文本外观，仍可设置自动锁定。个人信息页底部从应用包读取版本。
 
-个人信息页面底部显示 `PaperPhonePlus v2.7.6`。Windows x64 提供 NSIS 安装版、便携版及 SHA-256 校验文件。验证命令和 Windows 原生验收项目见 [测试说明](tests/README.md)。
+个人信息页面底部显示 `PaperPhonePlus v2.7.7`。Windows x64 提供 NSIS 安装版、便携版及 SHA-256 校验文件。验证命令和 Windows 原生验收项目见 [测试说明](tests/README.md)。
 
 ---
 
@@ -92,12 +94,12 @@ PaperPhonePlus Desktop 是 [Paperphone-plus](https://github.com/619dev/Paperphon
 
 ### 从 Release 下载
 
-已发布的安装包请查看 [Releases](../../releases)。2.7.6 构建配置生成以下文件名，实际可用版本以 Release 附件为准：
+已发布的安装包请查看 [Releases](../../releases)。2.7.7 构建配置生成以下文件名，实际可用版本以 Release 附件为准：
 
 | 文件 | 说明 |
 |------|------|
-| `PaperPhonePlus-2.7.6-Windows-Setup.exe` | NSIS 安装包（Windows x64） |
-| `PaperPhonePlus-2.7.6-Windows-Portable.exe` | 免安装便携版（Windows x64） |
+| `PaperPhonePlus-2.7.7-Windows-Setup.exe` | NSIS 安装包（Windows x64） |
+| `PaperPhonePlus-2.7.7-Windows-Portable.exe` | 免安装便携版（Windows x64） |
 | `SHA256SUMS.txt` | 两个 EXE 的 SHA-256 校验值 |
 
 安装版允许选择安装目录，并默认保留本地应用数据；便携版无需安装即可运行。首次加入会议时，请允许 Windows 使用摄像头和麦克风。

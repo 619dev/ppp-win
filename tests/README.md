@@ -1,4 +1,4 @@
-# Windows 2.7.6 verification
+# Windows 2.7.7 verification
 
 Use Node.js 22.22 or later to install the locked dependencies with `npm ci`.
 
@@ -17,9 +17,9 @@ Use a server with the friendship fixes and compatible clients. Verify add/remove
 
 The signed path uses X25519 and Ed25519. Real ML-KEM registration is not implemented. The group attachment suite covers encryption before upload, constrained HTTPS downloads, size limits and tamper rejection. Key recovery depends on retained group key distributions.
 
-## Windows 2.7.6 acceptance
+## Windows 2.7.7 acceptance
 
-- Install or run the portable executable and confirm `PaperPhonePlus v2.7.6` at the bottom of Profile. Verify the executables against `SHA256SUMS.txt`.
+- Install or run the portable executable and confirm `PaperPhonePlus v2.7.7` at the bottom of Profile. Verify the executables against `SHA256SUMS.txt`.
 - Verify the green profile check after mutual verification, the group message signature check, the lock for pending decryption and the warning for failed verification.
 - Check emoji categories, insertion, recents and stickers. Exercise call controls, QR scanning, language settings, proxy add/delete and the Discover sidebar.
 - With a compatible 2.6.7 server, open avatars, Moments, Timeline media and chat attachments. Reopen the app offline and verify cached items. Switch accounts and verify cache isolation. Clear the offline cache from Profile and check that the media is fetched again on reconnect.
@@ -43,3 +43,9 @@ The signed path uses X25519 and Ed25519. Real ML-KEM registration is not impleme
 
 - On a compatible server, use two clients to place and receive one-to-one voice and video calls.
 - Join a group voice and video meeting. Verify camera and microphone access, device switching, mute and unmute, disconnect, and reconnect.
+
+## Timeline cache and text appearance
+
+Run `npm run test:timeline` with Chrome installed. Set `CHROME_BIN` to the Chrome executable if it differs from the test’s macOS default path. The browser suite checks scroll restoration, cached feed and detail reuse, avoidance of eager video downloads, IndexedDB fallback and cache clearing.
+
+In the app, use Timeline’s refresh button to fetch the current feed. Verify that text appearance unlocks from Profile → Message Privacy and locks again at the configured timeout.

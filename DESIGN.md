@@ -1,6 +1,6 @@
 # PaperPhonePlus Design System
 
-Version **2.7.6**. Identity badges show success only after mutual password verification. Refreshing, unverified, changed-key and failure states use localized text and verification or retry actions. Group signature badges represent message verification separately from contact identity verification. Preserve Windows desktop panel navigation. The profile footer displays `PaperPhonePlus v2.7.6`; keep it aligned with the package version.
+Version **2.7.7**. Identity badges show success only after mutual password verification. Refreshing, unverified, changed-key and failure states use localized text and verification or retry actions. Group signature badges represent message verification separately from contact identity verification. Preserve Windows desktop panel navigation. The profile footer displays `PaperPhonePlus v2.7.7`; read it from package.json.
 
 Contact profiles offer add and remove actions and private identity verification. Group member lists show membership and roles. Group signatures use server-published member keys.
 
@@ -15,6 +15,10 @@ Discover uses the theme foreground for monochrome icons on circular input backgr
 Federated contacts and text chats open in the main pane. Contacts shows incoming requests and invitations. Discover provides QR admission. Federated conversations show the remote address and safety number. Calls stay on the local server.
 
 Group attachments are encrypted before upload. The message carries the attachment metadata within the encrypted group envelope. Playback and saving decrypt the file locally.
+
+Timeline stores feed and detail snapshots for five-minute reuse and exposes manual feed refresh. Keep the feed mounted behind post details to restore its scroll position. Load nearby covers on demand and cancel unused transfers. Reconnect reuses cached bytes, and the packaged Windows renderer uses IndexedDB for persistent media.
+
+Text appearance is unlocked from Message Privacy. The background auto-lock timer remains available.
 
 ## Media and account settings
 

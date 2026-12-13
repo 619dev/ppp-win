@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useState, useRef } from 'react'
 import { get, post, del, uploadFileWithProgress, normalizeFileUrl } from '../api/http'
 import { useStore } from '../store'
 import { useI18n } from '../hooks/useI18n'
-import { ChevronLeft, ChevronRight, Film, Heart, ImageIcon, MessageCircle, Pencil, Trash2, VenetianMask, X, Play, FileText, User, Flag } from 'lucide-react'
+import { RefreshCw, ChevronLeft, ChevronRight, Film, Heart, ImageIcon, MessageCircle, Pencil, Trash2, VenetianMask, X, Play, FileText, User, Flag } from 'lucide-react'
 import { readOfflineData, writeOfflineData } from '../utils/offlineCache'
 
 /** Capture the first frame of a video File as a JPEG Blob */
@@ -36,12 +36,21 @@ const MAX_IMAGES = 50
 const MAX_TEXT = 2048
 const MAX_VIDEO_MINUTES = 10
 
+const freshness = 5 * 60_000
+function snapshot<T>(key: string) {
+  return readOfflineData<{ data: T; time: number } | null>(key, null)
+}
+function persist(key: string, data: unknown) {
+  writeOfflineData(key, { data, time: Date.now() })
+}
+
 export default function Timeline() {
   const { t } = useI18n()
   const setMainView = useStore(s => s.setMainView)
   const user = useStore(s => s.user)
-  const [posts, setPosts] = useState<any[]>(() => readOfflineData('timeline', []))
-  const [sources, setSources] = useState<string[] | null>(null)
+  const [initial] = useState(() => snapshot<any[]>('timeline:feed'))
+  const [posts, setPosts] = useState<any[]>(() => initial?.data ?? readOfflineData('timeline', []))
+  const [sources, setSources] = useState<string[]>(() => readOfflineData('timeline:sources', []))
   const [canFederate, setCanFederate] = useState(false)
   const [server, setServer] = useState('')
   const [remotePosts, setRemotePosts] = useState<any[]>([])
@@ -51,27 +60,33 @@ export default function Timeline() {
   const requestSequence = useRef(0)
   const listRef = useRef<HTMLDivElement>(null)
   const scrollPositions = useRef(new Map<string, number>())
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(!initial)
   const [showComposer, setShowComposer] = useState(false)
-  const [selectedPost, setSelectedPost] = useState<any>(null)
+  const [selectedPost, setSelectedPost] = useState<number | null>(null)
+  const openPost = (id: number) => {
+    scrollPositions.current.set(server, listRef.current?.scrollTop ?? 0)
+    setSelectedPost(id)
+  }
   useLayoutEffect(() => {
     if (!selectedPost && !showComposer && listRef.current) listRef.current.scrollTop = scrollPositions.current.get(server) ?? 0
   }, [selectedPost, showComposer, server])
   const blockedUsers = useStore(s => s.blockedUsers)
 
   const loadPosts = async () => {
+    setLoading(true)
     try {
       const data = await get('/api/timeline')
       setPosts(data)
-      writeOfflineData('timeline', data)
+      persist('timeline:feed', data)
     } catch {}
     setLoading(false)
   }
 
   useEffect(() => {
-    loadPosts()
+    if (!initial || Date.now() - initial.time >= freshness) void loadPosts()
     get('/api/federation/sources').then(data => {
       setSources(data.servers)
+      writeOfflineData('timeline:sources', data.servers)
       setCanFederate(data.publish_timeline)
     }).catch(() => {})
   }, [])
@@ -84,7 +99,9 @@ export default function Timeline() {
       const cursor = before === undefined ? '' : '&before=' + before
       const page = await get('/api/federation/timeline?server=' + encodeURIComponent(host) + cursor)
       if (sequence !== requestSequence.current) return
-      setRemotePosts(current => before === undefined ? page : [...current, ...page])
+      const next = before === undefined ? page : [...remotePosts, ...page]
+      setRemotePosts(next)
+      persist('timeline:remote:' + host, next)
       setHasMoreRemote(page.length === 20)
     } catch {
       if (sequence === requestSequence.current) setRemoteError(true)
@@ -96,15 +113,12 @@ export default function Timeline() {
   const selectServer = (host: string) => {
     ++requestSequence.current
     setServer(host)
-    if (host) {
-      scrollPositions.current.delete(host)
-      if (host === server && listRef.current) listRef.current.scrollTop = 0
-    }
-    setRemotePosts([])
-    setHasMoreRemote(false)
+    const cached = host ? snapshot<any[]>('timeline:remote:' + host) : null
+    setRemotePosts(cached?.data ?? [])
+    setHasMoreRemote(!!cached?.data.length && cached.data.length % 20 === 0)
     setRemoteLoading(false)
     setRemoteError(false)
-    if (host) void loadRemote(host)
+    if (host && (!cached || Date.now() - cached.time >= freshness)) void loadRemote(host)
   }
 
   const displayedPosts = server ? remotePosts : posts
@@ -114,12 +128,21 @@ export default function Timeline() {
   return (
     <>
       {showComposer && <PostComposer t={t} canFederate={canFederate} onBack={() => setShowComposer(false)} onPublished={() => { setShowComposer(false); loadPosts() }} />}
-      {selectedPost && <PostDetail t={t} postId={selectedPost} user={user} remotePost={remoteDetail}
-        onBack={() => { setSelectedPost(null); if (!server) void loadPosts() }} />}
+      {selectedPost && <PostDetail key={selectedPost} t={t} postId={selectedPost} user={user} remotePost={remoteDetail}
+        onBack={() => setSelectedPost(null)}
+        onChange={post => {
+          const next = post ? posts.map(item => item.id === selectedPost
+            ? { ...item, like_count: post.likes?.length, comment_count: post.comments?.length } : item)
+            : posts.filter(item => item.id !== selectedPost)
+          setPosts(next)
+          persist('timeline:feed', next)
+        }} />}
     <div className="page" id="timeline-page" style={{ display: showComposer || selectedPost ? 'none' : undefined }}>
       <div className="page-header">
         <button className="back-btn" onClick={() => setMainView(null)}><ChevronLeft size={20} /></button>
         <h1>{t('timeline.title')}</h1>
+        <button className="btn btn-sm" aria-label={t('timeline.refresh')} disabled={displayedLoading}
+          onClick={() => server ? loadRemote(server) : loadPosts()}><RefreshCw size={16} /></button>
         <button className="btn btn-sm btn-primary" onClick={() => setShowComposer(true)} style={{ marginLeft: 'auto' }}>
           <Pencil size={14} /> {t('timeline.post')}
         </button>
@@ -152,7 +175,7 @@ export default function Timeline() {
             return (
               <div
                 key={p.id}
-                onClick={() => setSelectedPost(p.id)}
+                onClick={() => openPost(p.id)}
                 style={{
                   breakInside: 'avoid',
                   marginBottom: 4,
@@ -167,19 +190,15 @@ export default function Timeline() {
                 {cover && (
                   <div style={{ position: 'relative' }}>
                     {isVideo && !cover.thumbnail ? (
-                      <CachedVideo
-                        src={normalizeFileUrl(cover.url) + '#t=0.1'}
-                        muted
-                        playsInline
-                        preload="metadata"
-                        style={{ width: '100%', display: 'block' }}
-                      />
+                      <div style={{ aspectRatio: '4/5', display: 'grid', placeItems: 'center', background: '#24242a', color: 'white' }}>
+                        <Play size={32} />
+                      </div>
                     ) : (
                       <CachedImage
                         src={normalizeFileUrl(isVideo ? (cover.thumbnail || cover.url) : cover.url)}
                         alt=""
-                        loading="lazy"
-                        style={{ width: '100%', display: 'block' }}
+                        virtualize loading="lazy"
+                        style={{ width: '100%', aspectRatio: '4/5', objectFit: 'cover', display: 'block' }}
                       />
                     )}
                     {isVideo && (
@@ -241,11 +260,15 @@ export default function Timeline() {
 /* ═══════════════════════════════════════════════════════════════════════════
    Post Detail — full-screen view with comments
    ═══════════════════════════════════════════════════════════════════════════ */
-function PostDetail({ t, postId, user, onBack, remotePost }: {
+function PostDetail({ t, postId, user, onBack, remotePost, onChange }: {
+  onChange: (post: any) => void
   remotePost?: any
   t: (k: string) => string, postId: number, user: any, onBack: () => void
 }) {
-  const [localPost, setPost] = useState<any>(null)
+  const cacheKey = 'timeline:detail:' + postId
+  const [cached] = useState(() => remotePost ? null : snapshot<any>(cacheKey))
+  const [localPost, setPost] = useState<any>(cached?.data)
+  const [failed, setFailed] = useState(false)
   const p = remotePost ?? localPost
   const [commentText, setCommentText] = useState('')
   const [isAnon, setIsAnon] = useState(false)
@@ -271,16 +294,18 @@ function PostDetail({ t, postId, user, onBack, remotePost }: {
     } catch { alert(t('report.failed')) } finally { setReportSubmitting(false) }
   }
 
-  const loadPost = async () => {
-    const cacheKey = `timeline:${postId}`
-    setPost(readOfflineData(cacheKey, null))
+  const loadPost = async (changed = false) => {
+    setFailed(false)
     try {
       const data = await get(`/api/timeline/${postId}`)
       setPost(data)
-      writeOfflineData(cacheKey, data)
-    } catch {}
+      persist(cacheKey, data)
+      if (changed) onChange(data)
+    } catch { setFailed(true) }
   }
-  useEffect(() => { if (!remotePost) void loadPost() }, [postId, remotePost])
+  useEffect(() => {
+    if (!remotePost && (!cached || Date.now() - cached.time >= freshness)) void loadPost()
+  }, [postId, remotePost])
 
   const toggleLike = async () => {
     if (!p) return
@@ -288,7 +313,7 @@ function PostDetail({ t, postId, user, onBack, remotePost }: {
     try {
       if (liked) await del(`/api/timeline/${postId}/like`)
       else await post(`/api/timeline/${postId}/like`, {})
-      loadPost()
+      void loadPost(true)
     } catch {}
   }
 
@@ -297,15 +322,18 @@ function PostDetail({ t, postId, user, onBack, remotePost }: {
     try {
       await post(`/api/timeline/${postId}/comments`, { text_content: commentText.trim(), is_anonymous: isAnon })
       setCommentText('')
-      loadPost()
+      void loadPost(true)
     } catch {}
   }
 
   const deletePost = async () => {
-    try { await del(`/api/timeline/${postId}`); onBack() } catch {}
+    try { await del(`/api/timeline/${postId}`); writeOfflineData(cacheKey, null); onChange(null); onBack() } catch {}
   }
 
-  if (!p) return <div className="page"><div className="loading-spinner" /></div>
+  if (!p) return <div className="page">
+    <div className="page-header"><button className="back-btn" onClick={onBack}><ChevronLeft size={20} /></button></div>
+    {failed ? <button className="btn" onClick={() => loadPost()}>{t('common.retry')}</button> : <div className="loading-spinner" />}
+  </div>
 
   const liked = p.likes?.some((l: any) => l.id === user?.id)
   const isOwner = !remotePost && p.user_id === user?.id
@@ -317,6 +345,7 @@ function PostDetail({ t, postId, user, onBack, remotePost }: {
       <div className="page-header">
         <button className="back-btn" onClick={onBack}><ChevronLeft size={20} /></button>
         <h1>{t('timeline.detail')}</h1>
+        {!remotePost && <button className="btn btn-sm" aria-label={t('timeline.refresh')} onClick={() => loadPost()}><RefreshCw size={16} /></button>}
         {isOwner && (
           <button className="icon-btn" onClick={deletePost} style={{ marginLeft: 'auto', color: 'var(--danger)' }}><Trash2 size={18} /></button>
         )}

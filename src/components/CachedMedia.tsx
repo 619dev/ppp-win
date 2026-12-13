@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useState } from 'react'
+import { forwardRef, useEffect, useState, useRef, useImperativeHandle } from 'react'
 import type { ComponentPropsWithoutRef } from 'react'
 import { normalizeFileUrl } from '../api/http'
 import { cachedMediaBlob } from '../utils/mediaCache'
@@ -7,36 +7,40 @@ function useMedia(src?: string) {
   const [resolved, setResolved] = useState<{ src: string; url: string }>()
   const [generation, setGeneration] = useState(0)
   useEffect(() => {
+    if (!src || resolved?.src !== src || resolved.url !== normalizeFileUrl(src)) return
     const refresh = () => setGeneration(value => value + 1)
     window.addEventListener('online', refresh)
     return () => window.removeEventListener('online', refresh)
-  }, [])
-  const remote = !!src && !/^(blob:|data:)/i.test(src)
+  }, [resolved, src])
+  const remote = !!src && !/^(blob:|data:|file:)/i.test(src) && !src.startsWith('./')
   useEffect(() => {
-    if (!src || !remote) return
-    let active = true
+    if (!src || !remote) { setResolved(undefined); return }
+    const controller = new AbortController()
     let objectUrl = ''
     const apply = (blob: Blob) => {
-      if (!active) return
+      if (controller.signal.aborted) return
       if (objectUrl) URL.revokeObjectURL(objectUrl)
       objectUrl = URL.createObjectURL(blob)
       setResolved({ src, url: objectUrl + (src.includes('#') ? '#' + src.split('#')[1] : '') })
     }
-    const updated = (event: Event) => {
-      const { url, blob } = (event as CustomEvent<{ url: string; blob: Blob }>).detail
-      const target = new URL(normalizeFileUrl(src), location.href)
-      target.hash = ''
-      if (target.href === url) apply(blob)
-    }
-    window.addEventListener('pp-media-updated', updated)
-    cachedMediaBlob(src).then(apply).catch(() => { if (active) setResolved({ src, url: normalizeFileUrl(src) }) })
-    return () => { active = false; window.removeEventListener('pp-media-updated', updated); if (objectUrl) URL.revokeObjectURL(objectUrl) }
+    cachedMediaBlob(src, controller.signal).then(apply).catch(() => { if (!controller.signal.aborted) setResolved({ src, url: normalizeFileUrl(src) }) })
+    return () => { controller.abort(); if (objectUrl) URL.revokeObjectURL(objectUrl) }
   }, [src, remote, generation])
   return remote ? (resolved?.src === src ? resolved.url : undefined) : src
 }
-export const CachedImage = forwardRef<HTMLImageElement, ComponentPropsWithoutRef<'img'>>((props, ref) => {
-  const src = useMedia(props.src)
-  return <img {...props} src={src} ref={ref} />
+export const CachedImage = forwardRef<HTMLImageElement, ComponentPropsWithoutRef<'img'> & { virtualize?: boolean }>(({ virtualize, ...props }, ref) => {
+  const element = useRef<HTMLImageElement>(null)
+  useImperativeHandle(ref, () => element.current!, [])
+  const [visible, setVisible] = useState(false)
+  const lazy = virtualize && typeof IntersectionObserver !== 'undefined'
+  useEffect(() => {
+    if (!lazy || !element.current) return
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { rootMargin: '600px' })
+    observer.observe(element.current)
+    return () => observer.disconnect()
+  }, [lazy])
+  const src = useMedia(!lazy || visible ? props.src : undefined)
+  return <img {...props} src={src} ref={element} />
 })
 export const CachedVideo = forwardRef<HTMLVideoElement, ComponentPropsWithoutRef<'video'>>((props, ref) => {
   const src = useMedia(props.src)

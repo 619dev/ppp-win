@@ -6,7 +6,7 @@
 
   <p>
     <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square&logo=windows" alt="Platform" />
-    <img src="https://img.shields.io/badge/Version-2.7.6-22c55e?style=flat-square" alt="Version 2.7.6" />
+    <img src="https://img.shields.io/badge/Version-2.7.7-22c55e?style=flat-square" alt="Version 2.7.7" />
     <img src="https://img.shields.io/badge/Electron-36-47848F?style=flat-square&logo=electron" alt="Electron" />
     <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react" alt="React" />
     <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript" alt="TypeScript" />
@@ -25,15 +25,19 @@
 
 完整版本更新记录已迁移至 [changelog.md](changelog.md)。
 
-### 2.7.6
+### 2.7.7
 
-- 同步 Mac 上游的 LiveKit Client 2.26.3，用于 Windows 的一对一和群组音视频通话。
+- 从时间线贴文详情返回时恢复阅读位置。列表和详情快照在五分钟内复用，列表支持手动刷新。
+- 时间线封面按需加载，无人使用时取消下载。重连后优先复用本地媒体，Cache Storage 不可用时使用 IndexedDB。
+- 在「个人信息 → 消息隐私」手动解锁文本外观，仍可设置自动锁定。个人信息页底部从应用包读取版本。
 
-- Syncs LiveKit Client 2.26.3 from the Mac upstream for one-to-one and group voice and video calls on Windows.
+- Returning from a Timeline post restores the reading position. Feed and detail snapshots are reused for five minutes, and the feed supports manual refresh.
+- Timeline loads covers on demand and cancels downloads when the last viewer leaves. It reuses cached media after reconnecting and uses IndexedDB when Cache Storage is unavailable.
+- Unlock text appearance manually in Profile → Message Privacy. Automatic locking remains available. The Profile footer reads the version from the app package.
 
-个人信息页面底部显示 `PaperPhonePlus v2.7.6`。Windows x64 提供 NSIS 安装版、便携版及 SHA-256 校验文件。验证命令和 Windows 原生验收项目见 [测试说明](tests/README.md)。
+个人信息页面底部显示 `PaperPhonePlus v2.7.7`。Windows x64 提供 NSIS 安装版、便携版及 SHA-256 校验文件。验证命令和 Windows 原生验收项目见 [测试说明](tests/README.md)。
 
-The Profile footer displays `PaperPhonePlus v2.7.6`. The Windows x64 release includes an NSIS installer, a portable executable and SHA-256 checksums. See the [verification guide](tests/README.md) for automated checks and native Windows acceptance.
+The Profile footer displays `PaperPhonePlus v2.7.7`. The Windows x64 release includes an NSIS installer, a portable executable and SHA-256 checksums. See the [verification guide](tests/README.md) for automated checks and native Windows acceptance.
 
 ---
 

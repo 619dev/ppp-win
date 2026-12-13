@@ -1,89 +1,102 @@
-import { normalizeFileUrl } from '../api/http'
+import { fetchServerAttachmentBlob, normalizeFileUrl } from '../api/http'
 import { transactMediaCache } from './mediaCacheDb'
 
 export const MEDIA_CACHE_NAME = 'paperphone-media-v3'
-const pending = new Map<string, Promise<Blob>>()
-const refreshed = new Set<string>()
-let cacheGeneration = 0
-window.addEventListener?.('online', () => refreshed.clear())
+type Transfer = { task: Promise<Blob>; controller: AbortController; readers: number }
+const pending = new Map<string, Transfer>()
+
+function mediaUrl(raw: string) {
+  const url = new URL(normalizeFileUrl(raw), window.location.href || window.location.origin)
+  url.hash = ''
+  return url
+}
+
+function mediaCacheKey(url: URL): string {
+  const key = new URL(url)
+  let account = 'anonymous'
+  try { account = JSON.parse(localStorage.getItem('user') || 'null')?.id || account } catch { /* Invalid stored profile. */ }
+  key.searchParams.append('__pp_account', account)
+  key.searchParams.append('__pp_server', localStorage.getItem('serverUrl') || import.meta.env.VITE_API_URL || '')
+  return key.href
+}
 
 export async function clearMediaCache(): Promise<void> {
-  cacheGeneration++
-  refreshed.clear()
+  for (const transfer of pending.values()) transfer.controller.abort()
   pending.clear()
-  if (window.location.protocol === 'file:') {
-    await transactMediaCache('readwrite', store => store.clear())
+  await Promise.all([
+    transactMediaCache('readwrite', store => store.clear()).catch(() => {}),
+    window.location.protocol !== 'file:' ? globalThis.caches?.delete(MEDIA_CACHE_NAME) : undefined,
+  ])
+}
+
+async function subscribe(id: string, transfer: Transfer, signal?: AbortSignal) {
+  transfer.readers++
+  let cancel: (() => void) | undefined
+  try {
+    if (!signal) return await transfer.task
+    const cancelled = new Promise<never>((_, reject) => {
+      cancel = () => reject(new DOMException('Media transfer cancelled', 'AbortError'))
+      signal.addEventListener('abort', cancel, { once: true })
+    })
+    return await Promise.race([transfer.task, cancelled])
+  } finally {
+    if (cancel) signal?.removeEventListener('abort', cancel)
+    if (--transfer.readers === 0 && pending.get(id) === transfer) {
+      pending.delete(id)
+      transfer.controller.abort()
+    }
   }
 }
 
-function accountId(): string {
-  try { return JSON.parse(localStorage.getItem('user') || 'null')?.id || 'anonymous' }
-  catch { return 'anonymous' }
+async function loadMedia(url: URL, id: string, signal: AbortSignal): Promise<Blob> {
+  let cache: Cache | undefined
+  try {
+    if (window.location.protocol !== 'file:') {
+      cache = await globalThis.caches?.open(MEDIA_CACHE_NAME)
+      const cached = await cache?.match(new Request(id))
+      if (cached) return cached.blob()
+    }
+  } catch { /* Storage unavailable. */ }
+  const stored = await transactMediaCache<Blob>(
+    'readonly', store => store.get(id),
+  ).catch(() => undefined)
+  if (stored) return stored
+
+  signal.throwIfAborted()
+  if (mediaCacheKey(url) !== id) throw new Error('Media account changed')
+  const locationUrl = window.location.href || window.location.origin
+  const base = new URL(localStorage.getItem('serverUrl') || import.meta.env.VITE_API_URL || locationUrl, locationUrl)
+  const blob = base.origin === url.origin && url.pathname.startsWith('/api/files/')
+    ? await fetchServerAttachmentBlob(url, signal)
+    : await fetch(url.href, { signal }).then(response => {
+      if (!response.ok) throw new Error(`Media download failed: ${response.status}`)
+      return response.blob()
+    })
+  signal.throwIfAborted()
+  if (mediaCacheKey(url) !== id) throw new Error('Media account changed')
+  if (cache) {
+    try {
+      await cache.put(new Request(id), new Response(blob))
+      return blob
+    } catch { /* Try IndexedDB below. */ }
+  }
+  await transactMediaCache('readwrite', store =>
+    signal.aborted ? undefined : store.put(blob, id),
+  ).catch(() => { /* Storage failure must not prevent display. */ })
+  return blob
 }
 
 /** Cache original bytes, including encrypted attachments, never decrypted chat data. */
-export async function cachedMediaBlob(raw: string, download?: () => Promise<Blob>): Promise<Blob> {
-  const url = new URL(normalizeFileUrl(raw), window.location.href || window.location.origin)
-  url.hash = ''
-  const account = accountId()
-  const key = new Request(`${url.href}${url.search ? '&' : '?'}__pp_account=${encodeURIComponent(account)}`)
-  const id = key.url
+export async function cachedMediaBlob(raw: string, signal?: AbortSignal): Promise<Blob> {
+  signal?.throwIfAborted()
+  const url = mediaUrl(raw)
+  const id = mediaCacheKey(url)
   const existing = pending.get(id)
-  if (existing) return existing
-  const generation = cacheGeneration
-  const useIndexedDb = window.location.protocol === 'file:'
-  const task = (async () => {
-    let cache: Cache | undefined
-    let cached: Blob | undefined
-    try {
-      if (useIndexedDb) {
-        cached = await transactMediaCache('readonly', store => store.get(id))
-      } else {
-        cache = await caches.open(MEDIA_CACHE_NAME)
-        cached = await (await cache.match(key))?.blob()
-      }
-    } catch { /* Storage unavailable. */ }
-    const fetchBlob = async () => {
-      if (download) return download()
-      const base = new URL(localStorage.getItem('serverUrl') || import.meta.env.VITE_API_URL || window.location.origin, window.location.href || window.location.origin)
-      const token = localStorage.getItem('token')
-      const response = await fetch(url.href, {
-        headers: url.origin === base.origin && url.pathname.startsWith('/api/files/') && token
-          ? { Authorization: `Bearer ${token}` } : undefined,
-      })
-      if (!response.ok) throw new Error(`Media download failed: ${response.status}`)
-      return response.blob()
-    }
-    const update = async () => {
-      if (accountId() !== account) throw new Error('Media account changed')
-      const blob = await fetchBlob()
-      if (accountId() !== account) throw new Error('Media account changed')
-      if (generation !== cacheGeneration) return blob
-      try {
-        if (useIndexedDb) {
-          await transactMediaCache('readwrite', store => {
-            return generation === cacheGeneration ? store.put(blob, id) : undefined
-          })
-        } else {
-          await cache?.put(key, new Response(blob))
-        }
-      } catch { /* Quota failure must not prevent display. */ }
-      if (generation === cacheGeneration && accountId() === account) {
-        refreshed.add(id)
-        window.dispatchEvent?.(new CustomEvent('pp-media-updated', { detail: { url: url.href, blob } }))
-      }
-      return blob
-    }
-    if (cached) {
-      // Revalidate once per session/reconnect. Navigation itself never downloads again.
-      if (!refreshed.has(id)) {
-        refreshed.add(id)
-        void update().catch(() => refreshed.delete(id))
-      }
-      return cached
-    }
-    return update()
-  })()
-  pending.set(id, task)
-  try { return await task } finally { if (pending.get(id) === task) pending.delete(id) }
+  if (existing) return subscribe(id, existing, signal)
+
+  const controller = new AbortController()
+  const task = loadMedia(url, id, controller.signal)
+  const transfer = { task, controller, readers: 0 }
+  pending.set(id, transfer)
+  return subscribe(id, transfer, signal)
 }

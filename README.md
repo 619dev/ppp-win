@@ -6,7 +6,7 @@
 
   <p>
     <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square&logo=windows" alt="Platform" />
-    <img src="https://img.shields.io/badge/Version-2.7.7-22c55e?style=flat-square" alt="Version 2.7.7" />
+    <img src="https://img.shields.io/badge/Version-2.8.0-22c55e?style=flat-square" alt="Version 2.8.0" />
     <img src="https://img.shields.io/badge/Electron-36-47848F?style=flat-square&logo=electron" alt="Electron" />
     <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react" alt="React" />
     <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript" alt="TypeScript" />
@@ -25,19 +25,19 @@
 
 完整版本更新记录已迁移至 [changelog.md](changelog.md)。
 
-### 2.7.7
+### 2.8.0
 
-- 从时间线贴文详情返回时恢复阅读位置。列表和详情快照在五分钟内复用，列表支持手动刷新。
-- 时间线封面按需加载，无人使用时取消下载。重连后优先复用本地媒体，Cache Storage 不可用时使用 IndexedDB。
-- 在「个人信息 → 消息隐私」手动解锁文本外观，仍可设置自动锁定。个人信息页底部从应用包读取版本。
+- 时间线和朋友圈生成视频封面时会跳过黑帧。找不到可用画面时仍可发布，时间线列表会显示占位图。
+- 服务端启用跨服发布时，新建时间线帖子默认勾选跨服公开。取消勾选即可仅发布到本服。
+- 文本外观锁定时，个人信息页会标出「消息隐私」。可关闭本次提示，或勾选「下次不再提示」；解锁仍在「消息隐私」中进行。
 
-- Returning from a Timeline post restores the reading position. Feed and detail snapshots are reused for five minutes, and the feed supports manual refresh.
-- Timeline loads covers on demand and cancels downloads when the last viewer leaves. It reuses cached media after reconnecting and uses IndexedDB when Cache Storage is unavailable.
-- Unlock text appearance manually in Profile → Message Privacy. Automatic locking remains available. The Profile footer reads the version from the app package.
+- Timeline and Moments skip black frames when generating video covers. Videos can still be published without a usable cover, and the Timeline feed displays a placeholder.
+- When the server enables federated publishing, new Timeline posts default to public federation. Uncheck the option to publish locally.
+- Profile highlights Message Privacy when text appearance is locked. Dismiss the reminder for the current visit or disable future reminders. Unlock text appearance in Message Privacy.
 
-个人信息页面底部显示 `PaperPhonePlus v2.7.7`。Windows x64 提供 NSIS 安装版、便携版及 SHA-256 校验文件。验证命令和 Windows 原生验收项目见 [测试说明](tests/README.md)。
+个人信息页面底部显示 `PaperPhonePlus v2.8.0`。Windows x64 提供 NSIS 安装版、便携版及 SHA-256 校验文件。验证命令和 Windows 原生验收项目见 [测试说明](tests/README.md)。
 
-The Profile footer displays `PaperPhonePlus v2.7.7`. The Windows x64 release includes an NSIS installer, a portable executable and SHA-256 checksums. See the [verification guide](tests/README.md) for automated checks and native Windows acceptance.
+The Profile footer displays `PaperPhonePlus v2.8.0`. The Windows x64 release includes an NSIS installer, a portable executable and SHA-256 checksums. See the [verification guide](tests/README.md) for automated checks and native Windows acceptance.
 
 ---
 

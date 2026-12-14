@@ -4,6 +4,16 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 2.8.0 — 2026-12-14
+
+- 时间线和朋友圈生成视频封面时会跳过黑帧。找不到可用画面时仍可发布，时间线列表会显示占位图。
+- 服务端启用跨服发布时，新建时间线帖子默认勾选跨服公开。取消勾选即可仅发布到本服。
+- 文本外观锁定时，个人信息页会标出「消息隐私」。可关闭本次提示，或勾选「下次不再提示」；解锁仍在「消息隐私」中进行。
+
+- Timeline and Moments skip black frames when generating video covers. Videos can still be published without a usable cover, and the Timeline feed displays a placeholder.
+- When the server enables federated publishing, new Timeline posts default to public federation. Uncheck the option to publish locally.
+- Profile highlights Message Privacy when text appearance is locked. Dismiss the reminder for the current visit or disable future reminders. Unlock text appearance in Message Privacy.
+
 ## 2.7.7 — 2026-12-13
 
 - 从时间线贴文详情返回时恢复阅读位置。列表和详情快照在五分钟内复用，列表支持手动刷新。

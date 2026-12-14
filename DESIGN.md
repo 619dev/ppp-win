@@ -1,6 +1,6 @@
 # PaperPhonePlus Design System
 
-Version **2.7.7**. Identity badges show success only after mutual password verification. Refreshing, unverified, changed-key and failure states use localized text and verification or retry actions. Group signature badges represent message verification separately from contact identity verification. Preserve Windows desktop panel navigation. The profile footer displays `PaperPhonePlus v2.7.7`; read it from package.json.
+Version **2.8.0**. Identity badges show success only after mutual password verification. Refreshing, unverified, changed-key and failure states use localized text and verification or retry actions. Group signature badges represent message verification separately from contact identity verification. Preserve Windows desktop panel navigation. The profile footer displays `PaperPhonePlus v2.8.0`; read it from package.json.
 
 Contact profiles offer add and remove actions and private identity verification. Group member lists show membership and roles. Group signatures use server-published member keys.
 
@@ -10,7 +10,7 @@ One-to-one calls and group meetings use LiveKit Client 2.26.3. Use Node.js 22.22
 
 ## Discover and federated Timeline
 
-Discover uses the theme foreground for monochrome icons on circular input backgrounds. Timeline automatically derives source tabs from the server allowlist. Remote posts have read-only details. The composer shows the opt-in public-sharing control when the connected server enables publishing, and uses the post’s existing anonymous setting.
+Discover uses the theme foreground for monochrome icons on circular input backgrounds. Timeline automatically derives source tabs from the server allowlist. Remote posts have read-only details. The composer checks public federation by default when the connected server enables publishing. Clearing the checkbox limits the post to the local server. The post’s anonymous setting applies to either audience.
 
 Federated contacts and text chats open in the main pane. Contacts shows incoming requests and invitations. Discover provides QR admission. Federated conversations show the remote address and safety number. Calls stay on the local server.
 
@@ -18,7 +18,9 @@ Group attachments are encrypted before upload. The message carries the attachmen
 
 Timeline stores feed and detail snapshots for five-minute reuse and exposes manual feed refresh. Keep the feed mounted behind post details to restore its scroll position. Load nearby covers on demand and cancel unused transfers. Reconnect reuses cached bytes, and the packaged Windows renderer uses IndexedDB for persistent media.
 
-Text appearance is unlocked from Message Privacy. The background auto-lock timer remains available.
+Text appearance is unlocked from Message Privacy. Profile highlights the entry while text appearance is locked. The reminder supports dismissal for the current visit and a persistent per-account preference. The background auto-lock timer remains available.
+
+Timeline and Moments sample video frames before upload and use a usable frame as the cover. Publishing can proceed without a cover. The Timeline feed uses a placeholder in that case.
 
 ## Media and account settings
 

@@ -39,9 +39,10 @@ function MainPanel() {
 
   if (mainView === 'discoverScan') return <Discover startScanning />
 
-  if (mainView === 'federatedChat' && mainViewId) {
-    const [domain, requestId] = mainViewId.split('/')
+  if ((mainView === 'federatedChat' || mainView === 'federatedProfile' || mainView === 'federatedChatProfile') && mainViewId) {
+    const [domain, requestId] = mainViewId.replace(/^\/federated-chat\//, '').split('/')
     if (domain && requestId) {
+      if (mainView !== 'federatedChat') return <UserProfile userId={decodeURIComponent(requestId)} domain={decodeURIComponent(domain)} fromChat={mainView === 'federatedChatProfile'} />
       return <FederatedChat domain={decodeURIComponent(domain)} requestId={decodeURIComponent(requestId)} />
     }
   }

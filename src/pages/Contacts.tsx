@@ -1,3 +1,4 @@
+import { federatedPath, type FederatedContact } from '../utils/federatedChat'
 import { federatedGroupInvitesPath, respondToFederatedGroupInvite, type FederatedGroupInvite } from '../api/federatedGroups'
 import { CachedImage } from '../components/CachedMedia'
 import { securityText } from '../i18n/security'
@@ -11,14 +12,6 @@ import { ChevronLeft, Plus, Tag, Users, X, Pencil, Check, UserPlus } from 'lucid
 
 type Tab = 'friends' | 'groups' | 'requests' | 'tags'
 
-interface FederatedContact {
-  id: string
-  domain: string
-  username: string
-  direction: 'incoming' | 'outgoing'
-  status: 'pending' | 'accepted'
-  message?: string
-}
 
 interface Tag {
   id: number
@@ -592,13 +585,12 @@ export default function Contacts() {
                 <h2 className="section-title">{t('contacts.remote_contacts')}</h2>
                 {acceptedRemote.map(contact => (
                   <div className="list-item" key={contact.id + '@' + contact.domain}>
-                    <div className="list-content">
-                      <div className="name">{contact.username}@{contact.domain}</div>
-                      <div className="preview">{t('chat.federated_text_only')}</div>
-                    </div>
-                    <button className="btn btn-sm btn-primary" onClick={() => useStore.getState().setMainView(
-                      'federatedChat', `${encodeURIComponent(contact.domain)}/${encodeURIComponent(contact.id)}`
-                    )}>{t('contacts.remote_chat')}</button>
+                    <button type="button" className="list-content" style={{ textAlign: 'left', background: 'none', border: 0, color: 'inherit', cursor: 'pointer' }}
+                      onClick={() => useStore.getState().setMainView('federatedProfile', federatedPath(contact.domain, contact.id))}>
+                      <div className="name">{contact.remark || contact.username + '@' + contact.domain}</div>
+                      <div className="preview">{contact.remark ? contact.username + '@' + contact.domain : t('contacts.remote_profile')}</div>
+                    </button>
+                    <button className="btn btn-sm btn-primary" onClick={() => setActiveChat(federatedPath(contact.domain, contact.id))}>{t('contacts.remote_chat')}</button>
                     <button className="btn btn-sm" onClick={() => updateRemoteContact(contact, false)}>{t('common.delete')}</button>
                   </div>
                 ))}

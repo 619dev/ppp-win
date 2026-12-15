@@ -6,7 +6,7 @@
 
   <p>
     <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square&logo=windows" alt="Platform" />
-    <img src="https://img.shields.io/badge/Version-2.8.0-22c55e?style=flat-square" alt="Version 2.8.0" />
+    <img src="https://img.shields.io/badge/Version-2.8.3-22c55e?style=flat-square" alt="Version 2.8.3" />
     <img src="https://img.shields.io/badge/Electron-36-47848F?style=flat-square&logo=electron" alt="Electron" />
     <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react" alt="React" />
     <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript" alt="TypeScript" />
@@ -25,19 +25,19 @@
 
 完整版本更新记录已迁移至 [changelog.md](changelog.md)。
 
-### 2.8.0
+### 2.8.3
 
-- 时间线和朋友圈生成视频封面时会跳过黑帧。找不到可用画面时仍可发布，时间线列表会显示占位图。
-- 服务端启用跨服发布时，新建时间线帖子默认勾选跨服公开。取消勾选即可仅发布到本服。
-- 文本外观锁定时，个人信息页会标出「消息隐私」。可关闭本次提示，或勾选「下次不再提示」；解锁仍在「消息隐私」中进行。
+- 从通讯录或聊天标题打开跨服好友资料，查看在线状态和安全号码，设置仅保存在本服的备注，并发起签名身份核验。
+- 跨服私聊复用桌面聊天界面，支持加密媒体和文件、语音、贴纸、引用、批量下载、已读回执、输入提示以及同步自动删除。
+- 跨服新功能需要双方服务端和客户端同步升级。
 
-- Timeline and Moments skip black frames when generating video covers. Videos can still be published without a usable cover, and the Timeline feed displays a placeholder.
-- When the server enables federated publishing, new Timeline posts default to public federation. Uncheck the option to publish locally.
-- Profile highlights Message Privacy when text appearance is locked. Dismiss the reminder for the current visit or disable future reminders. Unlock text appearance in Message Privacy.
+- Open a federated contact profile from Contacts or the chat title to view presence and safety numbers, set a remark stored on the home server, and start signed identity verification.
+- Federated chats use the desktop conversation view and support encrypted media and files, voice notes, stickers, replies, batch downloads, read receipts, typing indicators, and synchronized expiry.
+- Upgrade both servers and clients to use the new federation features.
 
-个人信息页面底部显示 `PaperPhonePlus v2.8.0`。Windows x64 提供 NSIS 安装版、便携版及 SHA-256 校验文件。验证命令和 Windows 原生验收项目见 [测试说明](tests/README.md)。
+个人信息页面底部显示 `PaperPhonePlus v2.8.3`。Windows x64 提供 NSIS 安装版、便携版及 SHA-256 校验文件。验证命令和 Windows 原生验收项目见 [测试说明](tests/README.md)。
 
-The Profile footer displays `PaperPhonePlus v2.8.0`. The Windows x64 release includes an NSIS installer, a portable executable and SHA-256 checksums. See the [verification guide](tests/README.md) for automated checks and native Windows acceptance.
+The Profile footer displays `PaperPhonePlus v2.8.3`. The Windows x64 release includes an NSIS installer, a portable executable and SHA-256 checksums. See the [verification guide](tests/README.md) for automated checks and native Windows acceptance.
 
 ---
 

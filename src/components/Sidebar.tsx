@@ -1,3 +1,5 @@
+import { federatedPath, type FederatedContact } from '../utils/federatedChat'
+import { onWs } from '../api/socket'
 import { CachedImage } from './CachedMedia'
 import { useEffect, useState, useCallback, useRef } from 'react'
 import { get, post } from '../api/http'
@@ -16,7 +18,30 @@ function ChatList() {
   const setActiveChat = useStore(s => s.setActiveChat)
   const [search, setSearch] = useState('')
 
+  const account = useStore(s => s.user?.id)
+  const [remote, setRemote] = useState<FederatedContact[]>([])
+  useEffect(() => {
+    let active = true
+    setRemote([])
+    const refresh = async () => {
+      const contacts = await get<FederatedContact[]>('/api/federated-contacts').catch(() => null)
+      if (active && Array.isArray(contacts)) setRemote(contacts.filter(c => c.status === 'accepted'))
+    }
+    void refresh()
+    const unsubscribe = onWs('friendship_changed', refresh)
+    return () => { active = false; unsubscribe() }
+  }, [account])
+
   const chatList = [
+    ...remote.map(contact => {
+      const id = federatedPath(contact.domain, contact.id)
+      const address = contact.username + '@' + contact.domain
+      return {
+        id, name: contact.remark ? contact.remark + ' · ' + address : address,
+        avatar: '', isOnline: false, isGroup: false,
+        lastMsg: messages[id]?.at(-1), unreadCount: unread[id] || 0,
+      }
+    }),
     ...friends.map(f => ({
       id: f.id,
       name: f.nickname || f.username,

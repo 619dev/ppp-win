@@ -233,12 +233,12 @@ interface AppStore {
   activeChatIsGroup: boolean
   sidebarView: SidebarView
   sidebarWidth: number
-  mainView: 'chat' | 'profile' | 'userProfile' | 'groupInfo' | 'moments' | 'timeline' | 'privacy' | 'terms' | 'contacts' | 'federatedChat' | 'discoverScan' | null
+  mainView: 'chat' | 'profile' | 'userProfile' | 'groupInfo' | 'moments' | 'timeline' | 'privacy' | 'terms' | 'contacts' | 'federatedChat' | 'federatedProfile' | 'federatedChatProfile' | 'discoverScan' | null
   mainViewId: string | null
   setActiveChat: (id: string | null, isGroup?: boolean) => void
   setSidebarView: (view: SidebarView) => void
   setSidebarWidth: (w: number) => void
-  setMainView: (view: 'chat' | 'profile' | 'userProfile' | 'groupInfo' | 'moments' | 'timeline' | 'privacy' | 'terms' | 'contacts' | 'federatedChat' | 'discoverScan' | null, id?: string | null) => void
+  setMainView: (view: 'chat' | 'profile' | 'userProfile' | 'groupInfo' | 'moments' | 'timeline' | 'privacy' | 'terms' | 'contacts' | 'federatedChat' | 'federatedProfile' | 'federatedChatProfile' | 'discoverScan' | null, id?: string | null) => void
 
   // Friends
   friends: Friend[]
@@ -393,7 +393,7 @@ export const useStore = create<AppStore>((set, get) => ({
   mainView: null,
   mainViewId: null,
   setActiveChat: (id, isGroup = false) => {
-    set({ activeChatId: id, activeChatIsGroup: isGroup, mainView: id ? 'chat' : null, mainViewId: id })
+    set({ activeChatId: id, activeChatIsGroup: isGroup, mainView: id?.startsWith('/federated-chat/') ? 'federatedChat' : id ? 'chat' : null, mainViewId: id })
     if (id) {
       get().clearUnread(id)
     }

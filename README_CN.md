@@ -5,7 +5,7 @@
 
   <p>
     <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square&logo=windows" alt="Platform" />
-    <img src="https://img.shields.io/badge/Version-2.8.3-22c55e?style=flat-square" alt="Version 2.8.3" />
+    <img src="https://img.shields.io/badge/Version-2.8.4-22c55e?style=flat-square" alt="Version 2.8.4" />
     <img src="https://img.shields.io/badge/Electron-36-47848F?style=flat-square&logo=electron" alt="Electron" />
     <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react" alt="React" />
     <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript" alt="TypeScript" />
@@ -28,13 +28,12 @@ PaperPhonePlus Desktop 是 [Paperphone-plus](https://github.com/619dev/Paperphon
 
 完整版本更新记录已迁移至 [changelog.md](changelog.md)。
 
-#### 2.8.3 更新说明
+#### 2.8.4 更新说明
 
-- 从通讯录或聊天标题打开跨服好友资料，查看在线状态和安全号码，设置仅保存在本服的备注，并发起签名身份核验。
-- 跨服私聊复用桌面聊天界面，支持加密媒体和文件、语音、贴纸、引用、批量下载、已读回执、输入提示以及同步自动删除。
-- 跨服新功能需要双方服务端和客户端同步升级。
+- 本服一对一语音、视频通话和群会议强制使用 LiveKit 端到端媒体加密。界面显示加密建立、成功和失败状态。
+- 通话需要兼容 2.8.4 的 Paperphone-plus 服务端和客户端。加密建立失败时，客户端会结束通话。
 
-个人信息页面底部显示 `PaperPhonePlus v2.8.3`。Windows x64 提供 NSIS 安装版、便携版及 SHA-256 校验文件。验证命令和 Windows 原生验收项目见 [测试说明](tests/README.md)。
+个人信息页面底部显示 `PaperPhonePlus v2.8.4`。Windows x64 提供 NSIS 安装版、便携版及 SHA-256 校验文件。验证命令和 Windows 原生验收项目见 [测试说明](tests/README.md)。
 
 ---
 
@@ -94,12 +93,12 @@ PaperPhonePlus Desktop 是 [Paperphone-plus](https://github.com/619dev/Paperphon
 
 ### 从 Release 下载
 
-已发布的安装包请查看 [Releases](../../releases)。2.8.3 构建配置生成以下文件名，实际可用版本以 Release 附件为准：
+已发布的安装包请查看 [Releases](../../releases)。2.8.4 构建配置生成以下文件名，实际可用版本以 Release 附件为准：
 
 | 文件 | 说明 |
 |------|------|
-| `PaperPhonePlus-2.8.3-Windows-Setup.exe` | NSIS 安装包（Windows x64） |
-| `PaperPhonePlus-2.8.3-Windows-Portable.exe` | 免安装便携版（Windows x64） |
+| `PaperPhonePlus-2.8.4-Windows-Setup.exe` | NSIS 安装包（Windows x64） |
+| `PaperPhonePlus-2.8.4-Windows-Portable.exe` | 免安装便携版（Windows x64） |
 | `SHA256SUMS.txt` | 两个 EXE 的 SHA-256 校验值 |
 
 安装版允许选择安装目录，并默认保留本地应用数据；便携版无需安装即可运行。首次加入会议时，请允许 Windows 使用摄像头和麦克风。
@@ -148,7 +147,7 @@ npm run build:win
 
 ## 🎥 视频会议部署要求
 
-桌面端通过服务端获取 LiveKit 访问令牌，因此仅升级客户端还不足以启用会议功能。部署环境需要：
+桌面端通过服务端获取 LiveKit 访问令牌。通话和会议要求服务端和所有客户端支持 2.8.4 媒体加密流程。部署要求如下。
 
 1. 服务端包含上游最新的会议接口 `POST /api/calls/meeting-token`
 2. 配置并启动可由参会者访问的 LiveKit 服务

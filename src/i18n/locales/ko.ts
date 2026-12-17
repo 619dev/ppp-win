@@ -1,4 +1,8 @@
 export const ko: Record<string, string> = {
+  'call.crypto_on': "종단 간 암호화됨",
+  'call.crypto_connecting': "암호화 연결 설정 중…",
+  'call.crypto_unsupported': "이 기기는 종단 간 암호화 통화를 지원하지 않습니다. 앱과 운영체제를 업데이트하세요.",
+  'call.crypto_failed': "암호화 통화에 실패했습니다. 모든 클라이언트와 서버를 업데이트하고 연결과 신원 키를 확인하세요.",
   'call.local_group_only': "그룹 통화는 이 서버의 구성원만 이용할 수 있습니다.",
   'call.local_friends_only': "음성 및 영상 통화는 이 서버의 친구만 이용할 수 있습니다.",
   'app.name': 'PaperPhonePlus', 'auth.login': '로그인', 'auth.register': '회원가입',

@@ -1,4 +1,8 @@
 export const de: Record<string, string> = {
+  'call.crypto_on': "Ende-zu-Ende verschlüsselt",
+  'call.crypto_connecting': "Anruf wird verschlüsselt…",
+  'call.crypto_unsupported': "Dieses Gerät unterstützt keine Ende-zu-Ende-Verschlüsselung für Anrufe. App und System aktualisieren.",
+  'call.crypto_failed': "Sicherer Anruf fehlgeschlagen. Alle Clients und den Server aktualisieren, Verbindung und Identitätsschlüssel prüfen.",
   'call.local_group_only': "Gruppenanrufe sind auf Mitglieder auf diesem Server beschränkt.",
   'call.local_friends_only': "Sprach- und Videoanrufe sind auf Freunde auf diesem Server beschränkt.",
   'app.name': 'PaperPhonePlus', 'auth.login': 'Anmelden', 'auth.register': 'Registrieren',

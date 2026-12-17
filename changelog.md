@@ -4,6 +4,14 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 2.8.4 — 2026-12-17
+
+- 本服一对一语音、视频通话和群会议强制使用 LiveKit 端到端媒体加密。界面显示加密建立、成功和失败状态。
+- 通话需要兼容 2.8.4 的 Paperphone-plus 服务端和客户端。加密建立失败时，客户端会结束通话。
+
+- Local one-to-one voice and video calls and group meetings require LiveKit end-to-end media encryption. The call interface shows encryption setup, success, and failure states.
+- Calls require Paperphone-plus servers and clients compatible with 2.8.4. The client ends the call if encryption setup fails.
+
 ## 2.8.3 — 2026-12-15
 
 - 从通讯录或聊天标题打开跨服好友资料，查看在线状态和安全号码，设置仅保存在本服的备注，并发起签名身份核验。

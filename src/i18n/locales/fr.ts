@@ -1,4 +1,8 @@
 export const fr: Record<string, string> = {
+  'call.crypto_on': "Chiffrement de bout en bout",
+  'call.crypto_connecting': "Sécurisation de l’appel…",
+  'call.crypto_unsupported': "Cet appareil ne prend pas en charge les appels chiffrés de bout en bout. Mettez à jour l’application et le système.",
+  'call.crypto_failed': "Échec de l’appel sécurisé. Mettez à jour les clients et le serveur, puis vérifiez la connexion et les clés d’identité.",
   'call.local_group_only': "Les appels de groupe sont réservés aux membres de ce serveur.",
   'call.local_friends_only': "Les appels audio et vidéo sont réservés aux amis de ce serveur.",
   'app.name': 'PaperPhonePlus', 'auth.login': 'Connexion', 'auth.register': 'Inscription',

@@ -1,4 +1,5 @@
 export const fr: Record<string, string> = {
+  'auth.repair_device': "Connectez-vous sur l’appareil de réinitialisation. En cas de perte, demandez une nouvelle réinitialisation à l’administrateur.",
   'call.crypto_on': "Chiffrement de bout en bout",
   'call.crypto_connecting': "Sécurisation de l’appel…",
   'call.crypto_unsupported': "Cet appareil ne prend pas en charge les appels chiffrés de bout en bout. Mettez à jour l’application et le système.",

@@ -1,4 +1,5 @@
 export const de: Record<string, string> = {
+  'auth.repair_device': "Auf dem Gerät anmelden, das die Schlüssel erneuert hat. Bei Verlust die Administration um erneutes Zurücksetzen bitten.",
   'call.crypto_on': "Ende-zu-Ende verschlüsselt",
   'call.crypto_connecting': "Anruf wird verschlüsselt…",
   'call.crypto_unsupported': "Dieses Gerät unterstützt keine Ende-zu-Ende-Verschlüsselung für Anrufe. App und System aktualisieren.",

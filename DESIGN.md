@@ -1,12 +1,14 @@
 # PaperPhonePlus Design System
 
-Version **2.8.4**. Identity badges show success only after mutual password verification. Refreshing, unverified, changed-key and failure states use localized text and verification or retry actions. Group signature badges represent message verification separately from contact identity verification. Preserve Windows desktop panel navigation. The profile footer displays `PaperPhonePlus v2.8.4`; read it from package.json.
+Version **2.8.5**. Identity badges show success only after mutual password verification. Refreshing, unverified, changed-key and failure states use localized text and verification or retry actions. Group signature badges represent message verification separately from contact identity verification. Preserve Windows desktop panel navigation. The profile footer displays `PaperPhonePlus v2.8.5`; read it from package.json.
 
 Contact profiles offer add and remove actions and private identity verification. Group member lists show membership and roles. Group signatures use server-published member keys.
 
 Use Lucide for interface controls, emoji categories and message states. The green check mark on a profile represents mutual identity verification. A check mark on a group message represents its verified signature. Pending decryption uses a lock icon and failed verification uses a warning icon alongside status text.
 
 One-to-one calls and group meetings require LiveKit Client 2.26.3 end-to-end media encryption. The call UI shows encryption setup, success and failure. The client subscribes to media after verified key delivery and ends the call on encryption failure. Use Node.js 22.22 or later to install the locked build dependencies.
+
+An authenticated identity reset stages candidate private keys in Windows secure storage before enrollment. The current identity stays active until login and any required second factor succeed. The client clears cached sender keys before opening the authenticated desktop and prompts the user if enrollment has already completed on another device.
 
 ## Discover and federated Timeline
 

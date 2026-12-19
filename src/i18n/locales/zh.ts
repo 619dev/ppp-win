@@ -1,4 +1,5 @@
 export const zh: Record<string, string> = {
+  'auth.repair_device': "请使用完成密钥重置的设备登录。若已丢失，请联系管理员再次重置。",
   'call.local_group_only': "群语音和视频通话仅限本服成员。",
   'call.local_friends_only': "语音和视频通话仅限本服好友。",
   // Auth

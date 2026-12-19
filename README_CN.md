@@ -5,7 +5,7 @@
 
   <p>
     <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square&logo=windows" alt="Platform" />
-    <img src="https://img.shields.io/badge/Version-2.8.4-22c55e?style=flat-square" alt="Version 2.8.4" />
+    <img src="https://img.shields.io/badge/Version-2.8.5-22c55e?style=flat-square" alt="Version 2.8.5" />
     <img src="https://img.shields.io/badge/Electron-36-47848F?style=flat-square&logo=electron" alt="Electron" />
     <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react" alt="React" />
     <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript" alt="TypeScript" />
@@ -28,12 +28,12 @@ PaperPhonePlus Desktop 是 [Paperphone-plus](https://github.com/619dev/Paperphon
 
 完整版本更新记录已迁移至 [changelog.md](changelog.md)。
 
-#### 2.8.4 更新说明
+#### 2.8.5 更新说明
 
-- 本服一对一语音、视频通话和群会议强制使用 LiveKit 端到端媒体加密。界面显示加密建立、成功和失败状态。
-- 通话需要兼容 2.8.4 的 Paperphone-plus 服务端和客户端。加密建立失败时，客户端会结束通话。
+- 支持兼容 2.8.5 的服务端发起单账号身份密钥重置。再次登录时，本机会准备新密钥，并在密码及已启用的双重验证通过后完成登记。
+- 重置后需与联系人重新核验身份。依赖旧密钥的历史消息可能无法解密。
 
-个人信息页面底部显示 `PaperPhonePlus v2.8.4`。Windows x64 提供 NSIS 安装版、便携版及 SHA-256 校验文件。验证命令和 Windows 原生验收项目见 [测试说明](tests/README.md)。
+个人信息页面底部显示 `PaperPhonePlus v2.8.5`。Windows x64 提供 NSIS 安装版、便携版及 SHA-256 校验文件。验证命令和 Windows 原生验收项目见 [测试说明](tests/README.md)。
 
 ---
 
@@ -93,12 +93,12 @@ PaperPhonePlus Desktop 是 [Paperphone-plus](https://github.com/619dev/Paperphon
 
 ### 从 Release 下载
 
-已发布的安装包请查看 [Releases](../../releases)。2.8.4 构建配置生成以下文件名，实际可用版本以 Release 附件为准：
+已发布的安装包请查看 [Releases](../../releases)。2.8.5 构建配置生成以下文件名，实际可用版本以 Release 附件为准：
 
 | 文件 | 说明 |
 |------|------|
-| `PaperPhonePlus-2.8.4-Windows-Setup.exe` | NSIS 安装包（Windows x64） |
-| `PaperPhonePlus-2.8.4-Windows-Portable.exe` | 免安装便携版（Windows x64） |
+| `PaperPhonePlus-2.8.5-Windows-Setup.exe` | NSIS 安装包（Windows x64） |
+| `PaperPhonePlus-2.8.5-Windows-Portable.exe` | 免安装便携版（Windows x64） |
 | `SHA256SUMS.txt` | 两个 EXE 的 SHA-256 校验值 |
 
 安装版允许选择安装目录，并默认保留本地应用数据；便携版无需安装即可运行。首次加入会议时，请允许 Windows 使用摄像头和麦克风。

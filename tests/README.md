@@ -1,4 +1,4 @@
-# Windows 2.8.4 verification
+# Windows 2.8.5 verification
 
 Use Node.js 22.22 or later to install the locked dependencies with `npm ci`.
 
@@ -18,9 +18,9 @@ Use a server with the friendship fixes and compatible clients. Verify add/remove
 
 The signed path uses X25519 and Ed25519. Real ML-KEM registration is not implemented. The group attachment suite covers encryption before upload, constrained HTTPS downloads, size limits and tamper rejection. Key recovery depends on retained group key distributions.
 
-## Windows 2.8.4 acceptance
+## Windows 2.8.5 acceptance
 
-- Install or run the portable executable and confirm `PaperPhonePlus v2.8.4` at the bottom of Profile. Verify the executables against `SHA256SUMS.txt`.
+- Install or run the portable executable and confirm `PaperPhonePlus v2.8.5` at the bottom of Profile. Verify the executables against `SHA256SUMS.txt`.
 - Verify the green profile check after mutual verification, the group message signature check, the lock for pending decryption and the warning for failed verification.
 - Check emoji categories, insertion, recents and stickers. Exercise call controls, QR scanning, language settings, proxy add/delete and the Discover sidebar.
 - With a compatible 2.6.7 server, open avatars, Moments, Timeline media and chat attachments. Reopen the app offline and verify cached items. Switch accounts and verify cache isolation. Clear the offline cache from Profile and check that the media is fetched again on reconnect.
@@ -66,3 +66,7 @@ The federated chat suite checks the shared conversation controls, presence and e
 The security suite covers legacy call token rejection, signed key delivery, media subscription gating, and encryption, decryption, key rotation, and tamper rejection in the installed LiveKit worker.
 
 On a compatible server with upgraded clients, place a one-to-one voice call and a video call, then join a group meeting. Verify the encrypted indicator, participant joins and leaves, and reconnect behavior. Check that calls end when encryption cannot be established.
+
+## Identity reset acceptance
+
+Use a disposable account on a compatible 2.8.5 server. Reset its identity in the administration console and sign in on Windows. Confirm that any required second factor succeeds before the client installs the new identity and clears cached sender keys. Interrupt and retry sign-in to verify reuse of staged keys. Check the localized enrollment message on a second device with stale keys and verify the new identity with a contact.

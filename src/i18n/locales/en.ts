@@ -1,4 +1,5 @@
 export const en: Record<string, string> = {
+  'auth.repair_device': "Sign in on the device that completed the reset. If lost, ask the administrator for another reset.",
   'call.local_group_only': "Group voice and video calls are limited to members on this server.",
   'call.local_friends_only': "Voice and video calls are limited to friends on this server.",
   'app.name': 'PaperPhonePlus',

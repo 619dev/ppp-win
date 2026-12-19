@@ -6,7 +6,7 @@
 
   <p>
     <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square&logo=windows" alt="Platform" />
-    <img src="https://img.shields.io/badge/Version-2.8.4-22c55e?style=flat-square" alt="Version 2.8.4" />
+    <img src="https://img.shields.io/badge/Version-2.8.5-22c55e?style=flat-square" alt="Version 2.8.5" />
     <img src="https://img.shields.io/badge/Electron-36-47848F?style=flat-square&logo=electron" alt="Electron" />
     <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react" alt="React" />
     <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript" alt="TypeScript" />
@@ -25,17 +25,17 @@
 
 完整版本更新记录已迁移至 [changelog.md](changelog.md)。
 
-### 2.8.4
+### 2.8.5
 
-- 本服一对一语音、视频通话和群会议强制使用 LiveKit 端到端媒体加密。界面显示加密建立、成功和失败状态。
-- 通话需要兼容 2.8.4 的 Paperphone-plus 服务端和客户端。加密建立失败时，客户端会结束通话。
+- 支持兼容 2.8.5 的服务端发起单账号身份密钥重置。再次登录时，本机会准备新密钥，并在密码及已启用的双重验证通过后完成登记。
+- 重置后需与联系人重新核验身份。依赖旧密钥的历史消息可能无法解密。
 
-- Local one-to-one voice and video calls and group meetings require LiveKit end-to-end media encryption. The call interface shows encryption setup, success, and failure states.
-- Calls require Paperphone-plus servers and clients compatible with 2.8.4. The client ends the call if encryption setup fails.
+- Supports account-scoped identity resets initiated by a compatible 2.8.5 server. Windows stages new keys at the next login and installs them after password verification and any required second factor succeed.
+- Verify contact identities again after a reset. History that depends on old keys may be unreadable.
 
-个人信息页面底部显示 `PaperPhonePlus v2.8.4`。Windows x64 提供 NSIS 安装版、便携版及 SHA-256 校验文件。验证命令和 Windows 原生验收项目见 [测试说明](tests/README.md)。
+个人信息页面底部显示 `PaperPhonePlus v2.8.5`。Windows x64 提供 NSIS 安装版、便携版及 SHA-256 校验文件。验证命令和 Windows 原生验收项目见 [测试说明](tests/README.md)。
 
-The Profile footer displays `PaperPhonePlus v2.8.4`. The Windows x64 release includes an NSIS installer, a portable executable and SHA-256 checksums. See the [verification guide](tests/README.md) for automated checks and native Windows acceptance.
+The Profile footer displays `PaperPhonePlus v2.8.5`. The Windows x64 release includes an NSIS installer, a portable executable and SHA-256 checksums. See the [verification guide](tests/README.md) for automated checks and native Windows acceptance.
 
 ---
 

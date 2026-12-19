@@ -1,4 +1,5 @@
 export const ja: Record<string, string> = {
+  'auth.repair_device': "リセットを完了した端末でログインしてください。紛失時は管理者に再リセットを依頼してください。",
   'call.crypto_on': "エンドツーエンド暗号化済み",
   'call.crypto_connecting': "暗号化接続を確立中…",
   'call.crypto_unsupported': "この端末は暗号化通話に対応していません。アプリとOSを更新してください。",

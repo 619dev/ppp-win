@@ -4,6 +4,14 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 2.8.5
+
+- 支持兼容 2.8.5 的服务端发起单账号身份密钥重置。再次登录时，本机会准备新密钥，并在密码及已启用的双重验证通过后完成登记。
+- 重置后需与联系人重新核验身份。依赖旧密钥的历史消息可能无法解密。
+
+- Supports account-scoped identity resets initiated by a compatible 2.8.5 server. Windows stages new keys at the next login and installs them after password verification and any required second factor succeed.
+- Verify contact identities again after a reset. History that depends on old keys may be unreadable.
+
 ## 2.8.4 — 2026-12-17
 
 - 本服一对一语音、视频通话和群会议强制使用 LiveKit 端到端媒体加密。界面显示加密建立、成功和失败状态。

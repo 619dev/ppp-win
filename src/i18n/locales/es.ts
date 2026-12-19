@@ -1,4 +1,5 @@
 export const es: Record<string, string> = {
+  'auth.repair_device': "Entra desde el dispositivo que completó el cambio. Si lo perdiste, solicita otro restablecimiento al administrador.",
   'call.crypto_on': "Cifrado de extremo a extremo",
   'call.crypto_connecting': "Estableciendo una llamada segura…",
   'call.crypto_unsupported': "Este dispositivo no admite llamadas cifradas de extremo a extremo. Actualiza la aplicación y el sistema.",
